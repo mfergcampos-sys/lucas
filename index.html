@@ -87,7 +87,7 @@
     margin: 0;
   }
   h1 { font-size: clamp(2.4rem, 8vw, 4rem); letter-spacing: -0.02em; }
-  h2 { font-size: clamp(1.9rem, 5vw, 2.9rem); letter-spacing: -0.015em; }
+  h2 { font-size: clamp(2.1rem, 6.2vw, 3.2rem); letter-spacing: -0.015em; }
   h3 { font-size: 1.12rem; letter-spacing: -0.005em; }
   p  { margin: 0 0 1em; }
   p:last-child { margin-bottom: 0; }
@@ -288,6 +288,65 @@
   .firma { font-family: var(--mano); font-size: 1.5rem; color: var(--vainilla); margin-top: 40px; }
   .firma span { display: block; color: var(--rosa); font-size: 1.15rem; margin-top: 4px; }
 
+  /* ---- banda de color pleno (el bloque vino) ---- */
+  .banda--vino { background: var(--acento-osc); color: var(--crema); }
+  .banda--vino .kicker { color: var(--vainilla); }
+  .banda--vino .bajada { color: #F0DDE4; }
+  .banda--vino .cta { background: var(--vainilla); color: var(--tinta); }
+  .banda--vino .cta:hover { background: var(--crema); }
+  .banda--vino .chica { color: #E2C3D0; }
+  .banda--vino h2 { color: var(--crema); }
+
+  .pildora {
+    display: inline-block;
+    border: 1px solid rgba(250,246,242,0.45);
+    border-radius: 999px;
+    padding: 8px 18px;
+    margin: 0 0 24px;
+  }
+  .destacar { color: var(--vainilla); }
+
+  /* ---- hero centrado ---- */
+  .hero--centro { text-align: center; padding-top: 52px; padding-bottom: 60px; }
+  .hero--centro h1 { font-size: clamp(2.7rem, 10vw, 4.6rem); }
+  .hero--centro .bajada { margin-inline: auto; font-size: 1.2rem; max-width: 20em; }
+  .hero--centro .oferta { max-width: 32em; margin-inline: auto; border-color: rgba(250,246,242,0.32); }
+  .hero--centro .oferta strong { color: var(--vainilla); }
+  .hero--centro .oferta .solo { color: #E2C3D0; }
+  .hero--centro .regalo {
+    max-width: 32em; margin-inline: auto; text-align: left;
+    background: rgba(250,246,242,0.10); border-color: rgba(250,246,242,0.3);
+  }
+  .hero--centro .regalo b { color: var(--vainilla); }
+  .hero-banner {
+    position: relative; margin: 42px auto 0; max-width: 760px;
+    border-radius: 18px; overflow: hidden; background: var(--acento);
+  }
+  .hero-banner img { width: 100%; height: clamp(260px, 52vw, 420px); object-fit: cover; object-position: center 22%; }
+  .hero-banner .mano {
+    position: absolute; left: 24px; right: 24px; bottom: 22px; margin: 0;
+    font-family: var(--mano); font-size: clamp(1.3rem, 3.6vw, 1.7rem); line-height: 1.22;
+    color: var(--crema); text-shadow: 0 2px 16px rgba(57,45,49,0.8); text-align: left;
+  }
+
+  /* ---- testimonio con captura ---- */
+  .banda--rosa-fuerte { background: var(--rosa); }
+  .testi--foto { padding: 12px; margin: 0; }
+  .testi--foto img { width: 100%; border-radius: 10px; }
+  .testi--foto figcaption {
+    display: flex; align-items: baseline; gap: 10px;
+    flex-wrap: wrap; margin: 15px 8px 4px;
+  }
+
+  /* ---- bloque de cifras ---- */
+  .numeros { display: grid; gap: 30px; margin-top: 40px; }
+  @media (min-width: 760px) { .numeros { grid-template-columns: repeat(3, 1fr); gap: 38px; } }
+  .numeros p { margin: 10px 0 0; color: #F0DDE4; font-size: 0.98rem; }
+  .cifra {
+    font-family: var(--display); font-weight: 700; line-height: 1;
+    font-size: clamp(2.8rem, 10vw, 3.8rem); color: var(--vainilla); display: block;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; animation: none !important; }
   }
@@ -296,11 +355,11 @@
 <body>
 
 <!-- ============ 1 · HERO ============ -->
-<header class="banda banda--crema hero">
-  <div class="envase--ancho hero-grid">
+<header class="banda banda--vino hero hero--centro">
+  <div class="envase--ancho">
     <div>
-      <p class="kicker">Lista de espera · Taller grabado</p>
-      <h1>Que no te falte la <span class="marca">plata</span> a fin de mes.</h1>
+      <p class="kicker pildora">Lista de espera · Taller grabado</p>
+      <h1>Que no te falte la <span class="destacar">plata</span> a fin de mes.</h1>
       <p class="bajada" style="margin-top:22px">
         El taller donde armas tu presupuesto real con tu propia planilla: calculas cuánto
         necesitas para funcionar, en qué estado estás hoy y cómo llegar a fin de mes sin
@@ -324,7 +383,7 @@
       </div>
     </div>
 
-    <div class="hero-foto">
+    <div class="hero-banner">
       <img src="img/fer-hero.jpg" alt="Fer, dentista y creadora de PrimeroFer">
       <p class="mano">Primero tu número.<br>Después todo lo demás.</p>
     </div>
@@ -446,38 +505,29 @@
 </section>
 
 <!-- ============ 5 · TESTIMONIOS ============ -->
-<section class="banda banda--crema">
+<section class="banda banda--rosa-fuerte">
   <div class="envase--ancho">
     <p class="kicker">Las que ya lo hicieron</p>
     <h2>Esto me escribieron después de hacerlo.</h2>
+    <p class="bajada" style="margin-top:16px">
+      Son comentarios reales, tal como me llegaron. Sin pedirlos.
+    </p>
 
     <div class="testimonios">
-      <div class="testi testi--destacado">
-        <p>«Amé el curso!! De verdad me sirvió demasiado. Puedo decir que por fin logré
-        organizarme y tener claridad sobre cuáles eran mis gastos hormiga. Ahora llevo todo
-        mucho más ordenado con mi platita y <b>estoy llegando a fin de mes con plata a favor,
-        sin quedar corta</b>. Seca Fer!»</p>
-        <p class="quien"><span class="ini">S</span>
-          <span><span class="arroba">@__ssoffiaa._</span><br><span class="fuente">Comentario en Instagram</span></span>
-        </p>
-      </div>
+      <figure class="testi testi--foto testi--destacado">
+        <img src="img/testi-sofi.jpg" alt="Comentario de @__ssoffiaa._ en Instagram: amé el curso, estoy llegando a fin de mes con plata a favor, sin quedar corta.">
+        <figcaption><span class="arroba">@__ssoffiaa._</span> <span class="fuente">Comentario en Instagram</span></figcaption>
+      </figure>
 
-      <div class="testi">
-        <p>«Fer, hice tu curso para ordenar las lucas y me encantó. Gracias a lo que aprendí,
-        <b>por fin pude empezar a pagar el total de mi tarjeta de crédito</b>. Algo que antes
-        parecía imposible hoy es mi realidad. ¡Gracias por enseñar tan simple y tan útil!»</p>
-        <p class="quien"><span class="ini">Y</span>
-          <span><span class="arroba">@yenilethisea</span><br><span class="fuente">Comentario en Instagram</span></span>
-        </p>
-      </div>
+      <figure class="testi testi--foto">
+        <img src="img/testi-yenileth.jpg" alt="Comentario de @yenilethisea en Instagram: por fin pude empezar a pagar el total de mi tarjeta de crédito.">
+        <figcaption><span class="arroba">@yenilethisea</span> <span class="fuente">Comentario en Instagram</span></figcaption>
+      </figure>
 
-      <div class="testi">
-        <p>«Encontré muy útil el curso! Además ahora uso la app que recomendaste y estoy
-        mucho más consciente de todo.»</p>
-        <p class="quien"><span class="ini">M</span>
-          <span><span class="arroba">@micaortuzar</span><br><span class="fuente">Comentario en Instagram</span></span>
-        </p>
-      </div>
+      <figure class="testi testi--foto">
+        <img src="img/testi-mica.jpg" alt="Comentario de @micaortuzar en Instagram: encontré muy útil el curso y ahora uso la app que recomendaste.">
+        <figcaption><span class="arroba">@micaortuzar</span> <span class="fuente">Comentario en Instagram</span></figcaption>
+      </figure>
 
       <div class="testi">
         <p>«Te quería dar las gracias, me encantó. Hay muchos tips que son como muy básicos
@@ -494,6 +544,34 @@
           <span><span class="arroba">Magdalena</span><br><span class="fuente">Taller del 2 de noviembre</span></span>
         </p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5b · EN NÚMEROS ============ -->
+<section class="banda banda--vino">
+  <div class="envase--ancho">
+    <p class="kicker pildora">La primera vez, en números</p>
+    <h2>Lo hice una vez, en vivo, el 2 de noviembre.</h2>
+
+    <div class="numeros">
+      <div>
+        <span class="cifra">5</span>
+        <p>me escribieron después, sin que yo les preguntara nada.</p>
+      </div>
+      <div>
+        <span class="cifra">1</span>
+        <p>sola clase. La ves cuando puedas, las veces que quieras, durante 6 meses.</p>
+      </div>
+      <div>
+        <span class="cifra">$17.000</span>
+        <p>para quienes estén en la lista. Después queda en $27.000.</p>
+      </div>
+    </div>
+
+    <div class="bloque-cta" style="margin-top:44px">
+      <a class="cta cta--ancho" href="https://flycrew.com/lanzamiento-que-no-te-falten-las-lu-9693">Quiero mi cupo a $17.000 →</a>
+      <p class="chica">Te escribo el 30 de noviembre con tu link y tu precio.</p>
     </div>
   </div>
 </section>

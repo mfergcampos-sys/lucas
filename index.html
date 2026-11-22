@@ -319,10 +319,11 @@
   }
   .hero--centro .regalo b { color: var(--vainilla); }
   .hero-banner {
-    position: relative; margin: 42px auto 0; max-width: 760px;
-    border-radius: 18px; overflow: hidden; background: var(--acento);
+    position: relative; margin: 42px auto 0; max-width: 420px;
+    border-radius: 20px; overflow: hidden; background: var(--acento);
+    box-shadow: 0 20px 44px rgba(57,45,49,0.3);
   }
-  .hero-banner img { width: 100%; height: auto; aspect-ratio: 1672 / 941; object-fit: cover; }
+  .hero-banner img { width: 100%; height: auto; aspect-ratio: 1086 / 1448; object-fit: cover; }
   .hero-banner .mano {
     position: absolute; left: 24px; right: 24px; bottom: 22px; margin: 0;
     font-family: var(--mano); font-size: clamp(1.3rem, 3.6vw, 1.7rem); line-height: 1.22;
@@ -428,7 +429,7 @@
   @media (min-width: 800px) { .resultados--tarjetas .resultado:nth-child(even) { margin-top: 30px; } }
 
   /* ---- es para ti, con la foto de fondo ---- */
-  .con-fondo { position: relative; isolation: isolate; }
+  .con-fondo { position: relative; isolation: isolate; overflow: hidden; }
   .con-fondo::before {
     content: ""; position: absolute; inset: 0; z-index: -2;
     background: url("img/fer-vertical.jpg") center 18% / cover no-repeat;

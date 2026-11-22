@@ -360,8 +360,9 @@
   .resultados--tarjetas { gap: 16px; margin-top: 40px; }
   @media (min-width: 800px) { .resultados--tarjetas { column-gap: 16px; } }
   .resultados--tarjetas .resultado {
-    border: 1px solid var(--linea); border-top: 4px solid var(--acento);
-    border-radius: 12px; background: var(--papel); padding: 26px 24px;
+    border: 1px solid var(--linea);
+    border-radius: 14px; background: var(--papel); padding: 26px 24px;
+    box-shadow: 0 6px 18px rgba(57,45,49,0.05);
   }
 
   /* ---- caja del regalo en vainilla ---- */
@@ -396,6 +397,54 @@
   .cierre--vino p { color: #F0DDE4; }
   .cierre--vino .kicker { color: var(--vainilla); }
   .cierre--vino .chica { color: #E2C3D0; }
+
+  /* ---- escena de testimonios: las capturas flotan sobre la foto ---- */
+  .escena { margin-top: 40px; }
+  .escena .nubes { display: grid; gap: 14px; position: relative; z-index: 2; }
+  @media (min-width: 720px) { .escena .nubes { grid-template-columns: repeat(3, 1fr); } }
+  .escena .nubes .testi:nth-child(1) { transform: rotate(-1.4deg); }
+  .escena .nubes .testi:nth-child(2) { transform: rotate(1.1deg); }
+  .escena .nubes .testi:nth-child(3) { transform: rotate(-0.7deg); }
+  .escena .nubes .testi { box-shadow: 0 14px 34px rgba(57,45,49,0.14); }
+  .escena-foto {
+    position: relative; z-index: 1;
+    max-width: 560px; margin: -34px auto 0;
+    border-radius: 20px; overflow: hidden;
+    box-shadow: 0 18px 40px rgba(57,45,49,0.16);
+  }
+  @media (min-width: 720px) { .escena-foto { margin-top: -56px; } }
+  .escena-foto img { width: 100%; height: auto; }
+
+  /* ---- qué vas a hacer: tarjetas alternadas ---- */
+  .resultados--tarjetas .resultado:nth-child(even) { background: var(--rosa); border-color: #E6C9D2; }
+  .resultados--tarjetas .resultado:nth-child(even) .nro { background: var(--acento-osc); }
+  .resultados--tarjetas .resultado .nro {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: var(--acento); color: var(--crema);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.22rem; margin-bottom: 18px;
+  }
+  .resultados--tarjetas .resultado h3 { font-size: 1.3rem; }
+  @media (min-width: 800px) { .resultados--tarjetas .resultado:nth-child(even) { margin-top: 30px; } }
+
+  /* ---- es para ti, con la foto de fondo ---- */
+  .con-fondo { position: relative; isolation: isolate; }
+  .con-fondo::before {
+    content: ""; position: absolute; inset: 0; z-index: -2;
+    background: url("img/fer-vertical.jpg") center 18% / cover no-repeat;
+    filter: blur(5px) saturate(0.85);
+    transform: scale(1.06);
+  }
+  .con-fondo::after {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: rgba(250,246,242,0.86);
+  }
+  @media (min-width: 900px) {
+    .con-fondo::before { background-position: 78% 18%; filter: none; transform: none; }
+    .con-fondo::after {
+      background: linear-gradient(90deg, rgba(250,246,242,0.97) 0%, rgba(250,246,242,0.95) 52%, rgba(250,246,242,0.42) 100%);
+    }
+  }
 
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; animation: none !important; }
@@ -563,7 +612,8 @@
       Son comentarios reales, tal como me llegaron. Sin pedirlos.
     </p>
 
-    <div class="testimonios--fila">
+    <div class="escena">
+      <div class="nubes testimonios--fila">
       <figure class="testi testi--foto">
         <img src="img/testi-sofi.jpg" alt="Comentario de @__ssoffiaa._ en Instagram: amé el curso, estoy llegando a fin de mes con plata a favor, sin quedar corta.">
         <figcaption><span class="arroba">@__ssoffiaa._</span> <span class="fuente">Instagram</span></figcaption>
@@ -580,8 +630,9 @@
       </figure>
     </div>
 
-    <div class="foto-ancha">
-      <img src="img/fer-cafe.jpg" alt="Fer trabajando con su notebook en un café">
+      <div class="escena-foto">
+        <img src="img/fer-cafe.jpg" alt="Fer trabajando con su notebook en un café">
+      </div>
     </div>
 
     <div class="duo-testi">
@@ -633,13 +684,12 @@
 </section>
 
 <!-- ============ 6 · ¿ES PARA TI? ============ -->
-<section class="banda banda--crema">
+<section class="banda banda--crema con-fondo">
   <div class="envase--ancho">
     <p class="kicker">Antes de dejar tu correo</p>
     <h2>¿Es para ti?</h2>
 
-    <div class="conmigo">
-      <div class="duo" style="margin-top:0">
+    <div class="duo">
       <div class="panel panel--si">
         <h3>Te va a servir si…</h3>
         <ul>
@@ -655,11 +705,6 @@
           <li>Negociar o repactar deudas.</li>
           <li>Cómo ganar más plata.</li>
         </ul>
-      </div>
-      </div>
-
-      <div class="conmigo-foto">
-        <img src="img/fer-retrato.jpg" alt="Fer, dentista y creadora de PrimeroFer">
       </div>
     </div>
 

@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lista de espera — Que no te falten las lucas">
 <meta property="og:description" content="Se abre el 30 de noviembre a $17.000, solo para quienes estén en la lista. Después queda en $27.000.">
-<meta property="og:image" content="https://primerofer.com/img/fer-hero.jpg">
+<meta property="og:image" content="https://primerofer.com/img/fer-perfil.jpg">
 <meta property="og:url" content="https://primerofer.com/">
 <meta property="og:locale" content="es_CL">
 <meta name="twitter:card" content="summary_large_image">
@@ -225,19 +225,6 @@
   .caja p { margin: 0; font-size: 0.95rem; color: var(--tinta-suave); }
 
   /* ---- testimonios ---- */
-  .testimonios { display: grid; gap: 18px; margin-top: 44px; }
-  @media (min-width: 820px) { .testimonios { grid-template-columns: 1fr 1fr; } }
-  .testi {
-    background: var(--papel);
-    border: 1px solid var(--linea);
-    border-radius: 14px;
-    padding: 26px 24px;
-    box-shadow: 0 8px 24px rgba(57,45,49,0.06);
-  }
-  .testi--destacado { border: 2px solid var(--acento); }
-  @media (min-width: 820px) { .testi--destacado { grid-column: 1 / -1; } }
-  .testi p { margin: 0 0 16px; font-size: 1.02rem; }
-  .testi--destacado p { font-size: 1.14rem; }
   .testi .quien { display: flex; align-items: center; gap: 11px; margin: 0; }
   .testi .ini {
     width: 34px; height: 34px; border-radius: 50%;
@@ -323,21 +310,20 @@
     border-radius: 20px; overflow: hidden; background: var(--acento);
     box-shadow: 0 20px 44px rgba(57,45,49,0.3);
   }
-  .hero-banner img { width: 100%; height: auto; aspect-ratio: 1086 / 1448; object-fit: cover; }
+  .hero-banner img { width: 100%; height: auto; aspect-ratio: 1086 / 1448; object-fit: cover; display: block; }
+  .hero-banner::after {
+    content: ""; position: absolute; inset: auto 0 0 0; height: 42%;
+    background: linear-gradient(to top, rgba(57,45,49,0.78), rgba(57,45,49,0));
+    pointer-events: none;
+  }
   .hero-banner .mano {
-    position: absolute; left: 24px; right: 24px; bottom: 22px; margin: 0;
+    position: absolute; left: 24px; right: 24px; bottom: 22px; margin: 0; z-index: 2;
     font-family: var(--mano); font-size: clamp(1.3rem, 3.6vw, 1.7rem); line-height: 1.22;
     color: var(--crema); text-shadow: 0 2px 16px rgba(57,45,49,0.8); text-align: left;
   }
 
-  /* ---- testimonio con captura ---- */
+
   .banda--rosa-fuerte { background: var(--rosa); }
-  .testi--foto { padding: 12px; margin: 0; }
-  .testi--foto img { width: 100%; border-radius: 10px; }
-  .testi--foto figcaption {
-    display: flex; align-items: baseline; gap: 10px;
-    flex-wrap: wrap; margin: 15px 8px 4px;
-  }
 
   /* ---- bloque de cifras ---- */
   .numeros { display: grid; gap: 30px; margin-top: 40px; }
@@ -370,18 +356,6 @@
   .regalo--vainilla { background: var(--vainilla); border-color: #EDD98C; }
   .regalo--vainilla b { color: var(--acento-osc); }
 
-  /* ---- testimonios en fila ---- */
-  .testimonios--fila { display: grid; gap: 16px; margin-top: 40px; }
-  @media (min-width: 720px) { .testimonios--fila { grid-template-columns: repeat(3, 1fr); } }
-  .testimonios--fila .testi--foto { display: flex; flex-direction: column; }
-  .testimonios--fila .testi--foto img { object-fit: cover; object-position: top; }
-  @media (min-width: 720px) { .testimonios--fila .testi--foto img { height: 290px; } }
-  .foto-ancha { margin-top: 20px; border-radius: 16px; overflow: hidden; }
-  .foto-ancha img { width: 100%; height: auto; }
-  .testi--chico { margin-top: 20px; }
-  .testi--chico p { font-size: 0.95rem; }
-  .duo-testi { display: grid; gap: 16px; margin-top: 20px; }
-  @media (min-width: 760px) { .duo-testi { grid-template-columns: 1fr 1fr; } }
 
   /* ---- es para ti, con foto ---- */
   .conmigo { display: grid; gap: 24px; margin-top: 40px; }
@@ -399,22 +373,13 @@
   .cierre--vino .kicker { color: var(--vainilla); }
   .cierre--vino .chica { color: #E2C3D0; }
 
-  /* ---- escena de testimonios: las capturas flotan sobre la foto ---- */
-  .escena { margin-top: 40px; }
-  .escena .nubes { display: grid; gap: 14px; position: relative; z-index: 2; }
-  @media (min-width: 720px) { .escena .nubes { grid-template-columns: repeat(3, 1fr); } }
-  .escena .nubes .testi:nth-child(1) { transform: rotate(-1.4deg); }
-  .escena .nubes .testi:nth-child(2) { transform: rotate(1.1deg); }
-  .escena .nubes .testi:nth-child(3) { transform: rotate(-0.7deg); }
-  .escena .nubes .testi { box-shadow: 0 14px 34px rgba(57,45,49,0.14); }
-  .escena-foto {
-    position: relative; z-index: 1;
-    max-width: 560px; margin: -34px auto 0;
+  /* ---- testimonios: una sola imagen ---- */
+  .escena-unica {
+    margin: 40px auto 0; max-width: 760px;
     border-radius: 20px; overflow: hidden;
     box-shadow: 0 18px 40px rgba(57,45,49,0.16);
   }
-  @media (min-width: 720px) { .escena-foto { margin-top: -56px; } }
-  .escena-foto img { width: 100%; height: auto; }
+  .escena-unica img { width: 100%; height: auto; display: block; }
 
   /* ---- qué vas a hacer: tarjetas alternadas ---- */
   .resultados--tarjetas .resultado:nth-child(even) { background: var(--rosa); border-color: #E6C9D2; }
@@ -432,7 +397,7 @@
   .con-fondo { position: relative; isolation: isolate; overflow: hidden; }
   .con-fondo::before {
     content: ""; position: absolute; inset: 0; z-index: -2;
-    background: url("img/fer-vertical.jpg") center 18% / cover no-repeat;
+    background: url("img/fer-comedor.jpg") center 18% / cover no-repeat;
     filter: blur(5px) saturate(0.85);
     transform: scale(1.06);
   }
@@ -484,7 +449,7 @@
     </div>
 
     <div class="hero-banner">
-      <img src="img/fer-hero.jpg" alt="Fer, dentista y creadora de PrimeroFer">
+      <img src="img/fer-perfil.jpg" alt="Fer, dentista y creadora de PrimeroFer">
       <p class="mano">Primero tu número.<br>Después todo lo demás.</p>
     </div>
   </div>
@@ -610,46 +575,10 @@
     <p class="kicker">Las que ya lo hicieron</p>
     <h2>¡Más de 50 alumnas ya ordenaron su plata!</h2>
 
-    <div class="escena">
-      <div class="nubes testimonios--fila">
-      <figure class="testi testi--foto">
-        <img src="img/testi-sofi.jpg" alt="Comentario de @__ssoffiaa._ en Instagram: amé el curso, estoy llegando a fin de mes con plata a favor, sin quedar corta.">
-        <figcaption><span class="arroba">@__ssoffiaa._</span> <span class="fuente">Instagram</span></figcaption>
-      </figure>
+    <figure class="escena-unica">
+      <img src="img/testimonios.jpg" alt="Comentarios reales de alumnas en Instagram: por fin logré organizarme y tener claridad sobre mis gastos hormiga; hice tu curso y por fin puedo empezar a pagar el total de mi tarjeta de crédito; logré hacer por fin un presupuesto que funciona.">
+    </figure>
 
-      <figure class="testi testi--foto">
-        <img src="img/testi-yenileth.jpg" alt="Comentario de @yenilethisea en Instagram: por fin pude empezar a pagar el total de mi tarjeta de crédito.">
-        <figcaption><span class="arroba">@yenilethisea</span> <span class="fuente">Instagram</span></figcaption>
-      </figure>
-
-      <figure class="testi testi--foto">
-        <img src="img/testi-mica.jpg" alt="Comentario de @micaortuzar en Instagram: encontré muy útil el curso y ahora uso la app que recomendaste.">
-        <figcaption><span class="arroba">@micaortuzar</span> <span class="fuente">Instagram</span></figcaption>
-      </figure>
-    </div>
-
-      <div class="escena-foto">
-        <img src="img/fer-cafe.jpg" alt="Fer trabajando con su notebook en un café">
-      </div>
-    </div>
-
-    <div class="duo-testi">
-      <div class="testi testi--chico">
-        <p>«Te quería dar las gracias, me encantó. Hay muchos tips que son como muy básicos
-        que en realidad de verdad no sabía. Terminé conversando con mi marido, así que vamos
-        a tratar de implementar, sobre todo con el súper, que estábamos gastando demasiado.»</p>
-        <p class="quien"><span class="ini">B</span>
-          <span><span class="arroba">Bárbara</span><br><span class="fuente">Nota de voz · taller del 2 de noviembre</span></span>
-        </p>
-      </div>
-
-      <div class="testi testi--chico">
-        <p>«Hola Feña, cómo estay. Me gustó mucho tu clase ayer.»</p>
-        <p class="quien"><span class="ini">M</span>
-          <span><span class="arroba">Magdalena</span><br><span class="fuente">Taller del 2 de noviembre</span></span>
-        </p>
-      </div>
-    </div>
   </div>
 </section>
 

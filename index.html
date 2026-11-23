@@ -394,6 +394,7 @@
     margin: 28px 0 4px; border-radius: 20px; overflow: hidden;
     box-shadow: 0 16px 36px rgba(57,45,49,0.14);
   }
+  .solucion-foto picture { display: block; }
   .solucion-foto img { width: 100%; height: auto; }
   @media (min-width: 1060px) {
     .solucion-foto {
@@ -401,7 +402,8 @@
       width: 31%; max-width: 440px; height: 56%; margin: 0;
       border-radius: 0 0 0 34px; box-shadow: none;
     }
-    .solucion-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 48% 18%; }
+    .solucion-foto picture { height: 100%; }
+    .solucion-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 52% 16%; }
     .solucion-texto { max-width: 64%; }
   }
 
@@ -559,7 +561,10 @@
     </div>
 
     <div class="solucion-foto">
-      <img src="img/fer-planilla.jpg" alt="Fer frente a su notebook, con la planilla abierta">
+      <picture>
+        <source media="(min-width: 1060px)" srcset="img/fer-mesa.jpg">
+        <img src="img/fer-mesa-ancha.jpg" alt="Fer en la mesa de su casa, con el notebook abierto">
+      </picture>
     </div>
 
     <div class="resultados--tarjetas tarjetas-esc">

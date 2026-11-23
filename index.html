@@ -348,7 +348,7 @@
   @media (min-width: 800px) { .resultados--tarjetas { column-gap: 16px; } }
   .resultados--tarjetas .resultado {
     border: 1px solid var(--linea);
-    border-radius: 14px; background: var(--papel); padding: 26px 24px;
+    border-radius: 18px; background: var(--papel); padding: 26px 24px;
     box-shadow: 0 6px 18px rgba(57,45,49,0.05);
   }
 
@@ -382,6 +382,62 @@
   .escena-unica img { width: 100%; height: auto; display: block; }
 
   /* ---- qué vas a hacer: tarjetas alternadas ---- */
+  /* ---- seccion 3: foto al borde, tarjetas escalonadas y garabatos ---- */
+  .solucion { position: relative; overflow: hidden; }
+  .solucion > .envase--ancho { position: relative; z-index: 2; }
+  .solucion::before {
+    content: ""; position: absolute; left: -110px; bottom: -90px;
+    width: 340px; height: 340px; border-radius: 50%;
+    background: var(--rosa-suave); z-index: 0;
+  }
+  .solucion-foto {
+    margin: 28px 0 4px; border-radius: 20px; overflow: hidden;
+    box-shadow: 0 16px 36px rgba(57,45,49,0.14);
+  }
+  .solucion-foto img { width: 100%; height: auto; }
+  @media (min-width: 1060px) {
+    .solucion-foto {
+      position: absolute; top: 0; right: 0; z-index: 1;
+      width: 31%; max-width: 440px; height: 56%; margin: 0;
+      border-radius: 0 0 0 34px; box-shadow: none;
+    }
+    .solucion-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 48% 18%; }
+    .solucion-texto { max-width: 64%; }
+  }
+
+  .tarjetas-esc { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 40px; }
+  .tarjetas-esc .resultado { flex: 1 1 100%; display: flex; gap: 16px; align-items: flex-start; }
+  .tarjetas-esc .resultado .nro { flex: none; margin: 0; }
+  .tarjetas-esc .resultado .txt { min-width: 0; }
+  @media (min-width: 860px) {
+    .tarjetas-esc .resultado:nth-child(1) { flex: 0 1 calc(48% - 8px); }
+    .tarjetas-esc .resultado:nth-child(2) { flex: 0 1 calc(52% - 8px); margin-top: 24px; }
+    .tarjetas-esc .resultado:nth-child(3) { flex: 0 1 calc(44% - 8px); margin-left: 4%; }
+    .tarjetas-esc .resultado:nth-child(4) { flex: 0 1 calc(46% - 8px); margin-top: 20px; }
+  }
+
+  /* ---- garabatos ---- */
+  .chispa { flex: none; width: 38px; height: 38px; color: var(--acento); opacity: 0.8; margin-top: 6px; }
+  .titulo-chispa { display: flex; align-items: flex-start; gap: 16px; }
+  @media (max-width: 600px) { .chispa { width: 28px; height: 28px; } }
+
+  /* ---- seccion 4: tarjetas con icono ---- */
+  .cajas .caja { position: relative; display: flex; gap: 14px; align-items: flex-start; padding-right: 72px; border-radius: 16px; }
+  .cajas .caja .nro {
+    flex: none; width: 44px; height: 44px; border-radius: 50%;
+    background: var(--acento); color: var(--crema);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.95rem; margin: 0;
+  }
+  .cajas .caja .txt { min-width: 0; }
+  .icono-caja {
+    position: absolute; top: 24px; right: 20px;
+    width: 46px; height: 46px; color: var(--acento); opacity: 0.55;
+  }
+  .regalo--vainilla { display: flex; gap: 18px; align-items: flex-start; }
+  .icono-regalo { flex: none; width: 46px; height: 46px; color: var(--acento-osc); }
+  .regalo--vainilla .txt { min-width: 0; }
+
   .resultados--tarjetas .resultado:nth-child(even) { background: var(--rosa); border-color: #E6C9D2; }
   .resultados--tarjetas .resultado:nth-child(even) .nro { background: var(--acento-osc); }
   .resultados--tarjetas .resultado .nro {
@@ -488,38 +544,52 @@
 </section>
 
 <!-- ============ 3 · LA SOLUCIÓN ============ -->
-<section class="banda banda--crema">
+<section class="banda banda--crema solucion">
   <div class="envase--ancho">
-    <p class="kicker">Qué vas a hacer</p>
-    <p class="transicion">
-      Este era un taller en vivo, grupal, con fecha y hora. Ahora lo tienes grabado:
-      lo haces a tu tiempo y las veces que quieras.
-    </p>
-    <h2>No es solo una clase. Vas a armar tu presupuesto mientras la ves.</h2>
-    <p class="bajada" style="margin-top:20px">
-      Trabajas con una planilla abierta y tus cifras reales. El resto lo calcula la planilla.
-    </p>
+    <div class="solucion-texto">
+      <p class="kicker">Qué vas a hacer</p>
+      <p class="transicion">
+        Este era un taller en vivo, grupal, con fecha y hora. Ahora lo tienes grabado:
+        lo haces a tu tiempo y las veces que quieras.
+      </p>
+      <h2 class="titulo-chispa"><svg class="chispa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 14 L9 9"/><path d="M8 19 L11 15"/><path d="M3 6 L8 4"/></svg><span>No es solo una clase. Vas a armar tu presupuesto mientras la ves.</span></h2>
+      <p class="bajada" style="margin-top:20px">
+        Trabajas con una planilla abierta y tus cifras reales. El resto lo calcula la planilla.
+      </p>
+    </div>
 
-    <div class="resultados resultados--tarjetas">
+    <div class="solucion-foto">
+      <img src="img/fer-planilla.jpg" alt="Fer frente a su notebook, con la planilla abierta">
+    </div>
+
+    <div class="resultados--tarjetas tarjetas-esc">
       <div class="resultado">
         <span class="nro">01</span>
-        <h3>Sales con tu número base</h3>
-        <p>Cuánto necesitas para funcionar cada mes, sin adivinar. Ese número es el piso de todas tus decisiones de ahora en adelante.</p>
+        <div class="txt">
+          <h3>Sales con tu número base</h3>
+          <p>Cuánto necesitas para funcionar cada mes, sin adivinar. Ese número es el piso de todas tus decisiones de ahora en adelante.</p>
+        </div>
       </div>
       <div class="resultado">
         <span class="nro">02</span>
-        <h3>Sabes si te falta, estás justa o te sobra</h3>
-        <p>Y lo dice tu planilla, no yo. Ese resultado te lo das tú sola, con tus cifras.</p>
+        <div class="txt">
+          <h3>Sabes si te falta, estás justa o te sobra</h3>
+          <p>Y lo dice tu planilla, no yo. Ese resultado te lo das tú sola, con tus cifras.</p>
+        </div>
       </div>
       <div class="resultado">
         <span class="nro">03</span>
-        <h3>Sabes de dónde sale la plata si decides apretar</h3>
-        <p>Qué gasto se ajusta hoy, qué hay que revisar porque lo firmaste y nunca lo volviste a mirar, y qué no se toca.</p>
+        <div class="txt">
+          <h3>Sabes de dónde sale la plata si decides apretar</h3>
+          <p>Qué gasto se ajusta hoy, qué hay que revisar porque lo firmaste y nunca lo volviste a mirar, y qué no se toca.</p>
+        </div>
       </div>
       <div class="resultado">
         <span class="nro">04</span>
-        <h3>La decisión queda tomada de antemano</h3>
-        <p>El día que te pagan, la plata se mueve sola al lugar que decidiste. No vuelves a decidir cada mes con lo que quede.</p>
+        <div class="txt">
+          <h3>La decisión queda tomada de antemano</h3>
+          <p>El día que te pagan, la plata se mueve sola al lugar que decidiste. No vuelves a decidir cada mes con lo que quede.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -529,31 +599,52 @@
 <section class="banda banda--rosa-fuerte">
   <div class="envase--ancho">
     <p class="kicker">Cuando se abra la venta</p>
-    <h2>Esto es lo que entra con tu cupo.</h2>
+    <h2 class="titulo-chispa"><svg class="chispa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 14 L9 9"/><path d="M8 19 L11 15"/><path d="M3 6 L8 4"/></svg><span>Esto es lo que entra con tu cupo.</span></h2>
 
     <div class="cajas">
       <div class="caja">
         <span class="nro">01</span>
-        <h3>El taller grabado completo</h3>
-        <p>Un solo video. Lo ves cuando puedas, las veces que quieras, durante 6 meses.</p>
+        <div class="txt">
+          <h3>El taller grabado completo</h3>
+          <p>Un solo video. Lo ves cuando puedas, las veces que quieras, durante 6 meses.</p>
+        </div>
+        <svg class="icono-caja" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+          <rect x="5" y="9" width="38" height="30" rx="8"/><path d="M20 19 L30 24 L20 29 Z"/>
+        </svg>
       </div>
       <div class="caja">
         <span class="nro">02</span>
-        <h3>La planilla que calcula sola</h3>
-        <p>Prorratea los gastos anuales, saca tu número base y te dice el veredicto. No tienes que armar nada.</p>
+        <div class="txt">
+          <h3>La planilla que calcula sola</h3>
+          <p>Prorratea los gastos anuales, saca tu número base y te dice el veredicto. No tienes que armar nada.</p>
+        </div>
+        <svg class="icono-caja" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+          <rect x="8" y="10" width="32" height="24" rx="4"/><path d="M8 18 H40 M20 18 V34 M4 40 H44"/>
+        </svg>
       </div>
       <div class="caja">
         <span class="nro">03</span>
-        <h3>El checklist mensual</h3>
-        <p>La revisión breve que hace que el presupuesto dure más de dos meses.</p>
+        <div class="txt">
+          <h3>El checklist mensual</h3>
+          <p>La revisión breve que hace que el presupuesto dure más de dos meses.</p>
+        </div>
+        <svg class="icono-caja" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="10" y="7" width="28" height="34" rx="5"/><path d="M16 17 l3 3 l5 -6"/><path d="M16 29 l3 3 l5 -6"/><path d="M28 18 h6 M28 30 h6"/>
+        </svg>
       </div>
     </div>
 
     <div class="regalo regalo--ancho regalo--vainilla">
-      <p>🎁 <b>Solo para la lista de espera:</b> mi set de prompts financieros para cualquier IA.
-      Le pegas tus gastos del mes y te los clasifica, te dice en qué te pasaste y qué revisar.
-      Es lo que uso yo. No se vende aparte ni va incluido después de la apertura.</p>
-      <p>Apenas pagas, te llega todo de inmediato: el curso completo y el regalo.</p>
+      <svg class="icono-regalo" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+        <rect x="7" y="18" width="34" height="22" rx="4"/><path d="M5 18 h38 M24 18 V40"/>
+        <path d="M24 18 c-6 -10 -14 -8 -13 -2 M24 18 c6 -10 14 -8 13 -2"/>
+      </svg>
+      <div class="txt">
+        <p><b>Solo para la lista de espera:</b> mi set de prompts financieros para cualquier IA.
+        Le pegas tus gastos del mes y te los clasifica, te dice en qué te pasaste y qué revisar.
+        Es lo que uso yo. No se vende aparte ni va incluido después de la apertura.</p>
+        <p>Apenas pagas, te llega todo de inmediato: el curso completo y el regalo.</p>
+      </div>
     </div>
 
     <p class="chica" style="margin-top:22px">

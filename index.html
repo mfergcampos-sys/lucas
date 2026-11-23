@@ -382,62 +382,96 @@
   .escena-unica img { width: 100%; height: auto; display: block; }
 
   /* ---- qué vas a hacer: tarjetas alternadas ---- */
-  /* ---- seccion 3: foto al borde, tarjetas escalonadas y garabatos ---- */
-  .solucion { position: relative; overflow: hidden; }
+  /* ---- seccion 3: foto a sangre, tarjetas chicas y garabatos ---- */
+  .solucion { position: relative; overflow: hidden; padding-block: 62px; }
   .solucion > .envase--ancho { position: relative; z-index: 2; }
   .solucion::before {
-    content: ""; position: absolute; left: -110px; bottom: -90px;
-    width: 340px; height: 340px; border-radius: 50%;
-    background: var(--rosa-suave); z-index: 0;
+    content: ""; position: absolute; left: -130px; top: 46%;
+    width: 300px; height: 300px; border-radius: 50%;
+    background: #F3DCE3; z-index: 0;
   }
-  .solucion-foto {
-    margin: 28px 0 4px; border-radius: 20px; overflow: hidden;
-    box-shadow: 0 16px 36px rgba(57,45,49,0.14);
-  }
-  .solucion-foto picture { display: block; }
+  .solucion-foto { margin: 26px 0 4px; border-radius: 20px; overflow: hidden; }
+  @media (min-width: 1000px) { .solucion h2 { font-size: clamp(2rem, 3.2vw, 2.9rem); } }
   .solucion-foto img { width: 100%; height: auto; }
-  @media (min-width: 1060px) {
-    .solucion-foto {
-      position: absolute; top: 0; right: 0; z-index: 1;
-      width: 31%; max-width: 440px; height: 56%; margin: 0;
-      border-radius: 0 0 0 34px; box-shadow: none;
-    }
-    .solucion-foto picture { height: 100%; }
-    .solucion-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 52% 16%; }
-    .solucion-texto { max-width: 64%; }
-  }
 
-  .tarjetas-esc { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 40px; }
-  .tarjetas-esc .resultado { flex: 1 1 100%; display: flex; gap: 16px; align-items: flex-start; }
-  .tarjetas-esc .resultado .nro { flex: none; margin: 0; }
+  .tarjetas-esc { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+  .tarjetas-esc .resultado {
+    flex: 1 1 100%; display: flex; gap: 14px; align-items: flex-start;
+    background: var(--papel); border: 0; border-radius: 22px;
+    padding: 18px 20px; box-shadow: 0 10px 26px rgba(57,45,49,0.09);
+  }
+  .tarjetas-esc .resultado:nth-child(2),
+  .tarjetas-esc .resultado:nth-child(3) { background: var(--rosa); }
+  .tarjetas-esc .resultado .nro {
+    flex: none; margin: 0; width: 44px; height: 44px; border-radius: 50%;
+    background: var(--acento); color: var(--crema);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--display); font-weight: 700; font-size: 0.95rem;
+  }
+  .tarjetas-esc .resultado:nth-child(2) .nro,
+  .tarjetas-esc .resultado:nth-child(3) .nro { background: var(--acento-osc); }
   .tarjetas-esc .resultado .txt { min-width: 0; }
-  @media (min-width: 860px) {
-    .tarjetas-esc .resultado:nth-child(1) { flex: 0 1 calc(48% - 8px); }
-    .tarjetas-esc .resultado:nth-child(2) { flex: 0 1 calc(52% - 8px); margin-top: 24px; }
-    .tarjetas-esc .resultado:nth-child(3) { flex: 0 1 calc(44% - 8px); margin-left: 4%; }
-    .tarjetas-esc .resultado:nth-child(4) { flex: 0 1 calc(46% - 8px); margin-top: 20px; }
+  .tarjetas-esc .resultado h3 { font-size: 1.06rem; margin-bottom: 6px; }
+  .tarjetas-esc .resultado p { font-size: 0.92rem; }
+
+  @media (min-width: 1000px) {
+    .solucion { display: grid; grid-template-columns: 1fr 38%; padding: 0; }
+    .solucion-foto {
+      grid-column: 2; grid-row: 1;
+      position: static; width: auto; height: 100%; margin: 0; border-radius: 0;
+    }
+    .solucion-foto picture { display: block; height: 100%; }
+    .solucion-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 42% 32%; }
+    .solucion > .envase--ancho {
+      grid-column: 1; grid-row: 1;
+      max-width: 980px; margin-inline: auto 0; width: 100%;
+      padding: 74px 26px 74px 70px;
+      box-sizing: border-box;
+    }
+    .solucion-texto { max-width: 94%; }
+    .tarjetas-esc .resultado:nth-child(1) { flex: 0 1 calc(50% - 7px); }
+    .tarjetas-esc .resultado:nth-child(2) { flex: 0 1 calc(50% - 7px); margin-top: 18px; }
+    .tarjetas-esc .resultado:nth-child(3) { flex: 0 1 calc(44% - 7px); margin-left: 3%; }
+    .tarjetas-esc .resultado:nth-child(4) { flex: 0 1 calc(44% - 7px); margin-top: 16px; }
   }
 
   /* ---- garabatos ---- */
-  .chispa { flex: none; width: 38px; height: 38px; color: var(--acento); opacity: 0.8; margin-top: 6px; }
+  .garabato {
+    position: absolute; color: var(--acento); pointer-events: none; z-index: 3;
+    filter: drop-shadow(0 0 4px rgba(255,255,255,0.95)) drop-shadow(0 0 9px rgba(255,255,255,0.7));
+  }
+  @media (max-width: 999px) { .garabato { display: none; } }
+  .g-chispa-1 { top: 58px; left: 10px; width: 44px; }
+  .g-chispa-2 { top: 228px; left: 12px; width: 38px; }
+  .g-calc     { top: 300px; right: -58px; width: 46px; }
+  .g-flecha   { top: 352px; right: -116px; width: 44px; }
+  .g-barras   { top: 432px; right: 2px;  width: 40px; }
+
+  .chispa { flex: none; width: 36px; height: 36px; color: var(--acento); margin-top: 8px; }
   .titulo-chispa { display: flex; align-items: flex-start; gap: 16px; }
-  @media (max-width: 600px) { .chispa { width: 28px; height: 28px; } }
+  @media (max-width: 600px) { .chispa { width: 26px; height: 26px; margin-top: 4px; } }
 
   /* ---- seccion 4: tarjetas con icono ---- */
-  .cajas .caja { position: relative; display: flex; gap: 14px; align-items: flex-start; padding-right: 72px; border-radius: 16px; }
+  .cajas { gap: 16px; margin-top: 34px; }
+  .cajas .caja {
+    position: relative; display: flex; gap: 14px; align-items: flex-start;
+    padding: 20px 76px 20px 20px; border: 0; border-radius: 18px;
+    background: var(--papel); box-shadow: 0 10px 26px rgba(57,45,49,0.07);
+  }
   .cajas .caja .nro {
-    flex: none; width: 44px; height: 44px; border-radius: 50%;
+    flex: none; width: 42px; height: 42px; border-radius: 50%;
     background: var(--acento); color: var(--crema);
     display: flex; align-items: center; justify-content: center;
-    font-size: 0.95rem; margin: 0;
+    font-size: 0.92rem; margin: 0;
   }
   .cajas .caja .txt { min-width: 0; }
-  .icono-caja {
-    position: absolute; top: 24px; right: 20px;
-    width: 46px; height: 46px; color: var(--acento); opacity: 0.55;
-  }
-  .regalo--vainilla { display: flex; gap: 18px; align-items: flex-start; }
-  .icono-regalo { flex: none; width: 46px; height: 46px; color: var(--acento-osc); }
+  .cajas .caja h3 { font-size: 1.06rem; }
+  .cajas .caja p { font-size: 0.92rem; }
+  @media (min-width: 1000px) { .banda--rosa-fuerte > .envase--ancho { max-width: 1180px; } }
+  .icono-caja { position: absolute; top: 24px; right: 12px; width: 56px; color: var(--acento); opacity: 0.6; }
+
+  .regalo--vainilla { display: flex; gap: 20px; align-items: flex-start; border-radius: 16px; }
+  .icono-regalo { flex: none; width: 66px; color: var(--acento-osc); }
   .regalo--vainilla .txt { min-width: 0; }
 
   .resultados--tarjetas .resultado:nth-child(even) { background: var(--rosa); border-color: #E6C9D2; }
@@ -547,27 +581,49 @@
 
 <!-- ============ 3 · LA SOLUCIÓN ============ -->
 <section class="banda banda--crema solucion">
+  <div class="solucion-foto">
+    <picture>
+      <source media="(min-width: 1000px)" srcset="img/fer-mesa.jpg">
+      <img src="img/fer-mesa-ancha.jpg" alt="Fer en la mesa de su casa, con el notebook abierto">
+    </picture>
+  </div>
+
   <div class="envase--ancho">
+    <span class="garabato g-chispa-1"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M3 21 L12 12"/><path d="M10 28 L15 21"/><path d="M2 10 L12 7"/></svg></span>
+    <span class="garabato g-chispa-2"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M3 21 L12 12"/><path d="M10 28 L15 21"/><path d="M2 10 L12 7"/></svg></span>
+
+    <span class="garabato g-calc">
+      <svg viewBox="0 0 48 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="2" width="42" height="60" rx="8"/>
+        <rect x="11" y="10" width="26" height="12" rx="3"/>
+        <circle cx="14" cy="33" r="2.6"/><circle cx="24" cy="33" r="2.6"/><circle cx="34" cy="33" r="2.6"/>
+        <circle cx="14" cy="43" r="2.6"/><circle cx="24" cy="43" r="2.6"/><circle cx="34" cy="43" r="2.6"/>
+        <circle cx="14" cy="53" r="2.6"/><circle cx="24" cy="53" r="2.6"/><circle cx="34" cy="53" r="2.6"/>
+      </svg>
+    </span>
+
+    <span class="garabato g-flecha">
+      <svg viewBox="0 0 48 42" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 7 C22 1 39 11 42 30"/><path d="M33 25 L43 31 L37 39"/>
+      </svg>
+    </span>
+
+    <span class="garabato g-barras">
+      <svg viewBox="0 0 40 36" fill="currentColor" aria-hidden="true">
+        <rect x="1" y="23" width="10" height="13" rx="3.5"/>
+        <rect x="15" y="13" width="10" height="23" rx="3.5"/>
+        <rect x="29" y="3" width="10" height="33" rx="3.5"/>
+      </svg>
+    </span>
+
     <div class="solucion-texto">
-      <p class="kicker">Qué vas a hacer</p>
-      <p class="transicion">
-        Este era un taller en vivo, grupal, con fecha y hora. Ahora lo tienes grabado:
-        lo haces a tu tiempo y las veces que quieras.
-      </p>
-      <h2 class="titulo-chispa"><svg class="chispa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 14 L9 9"/><path d="M8 19 L11 15"/><path d="M3 6 L8 4"/></svg><span>No es solo una clase. Vas a armar tu presupuesto mientras la ves.</span></h2>
-      <p class="bajada" style="margin-top:20px">
+      <h2>No es solo una clase. Vas a armar tu presupuesto mientras la ves.</h2>
+      <p class="bajada" style="margin-top:16px">
         Trabajas con una planilla abierta y tus cifras reales. El resto lo calcula la planilla.
       </p>
     </div>
 
-    <div class="solucion-foto">
-      <picture>
-        <source media="(min-width: 1060px)" srcset="img/fer-mesa.jpg">
-        <img src="img/fer-mesa-ancha.jpg" alt="Fer en la mesa de su casa, con el notebook abierto">
-      </picture>
-    </div>
-
-    <div class="resultados--tarjetas tarjetas-esc">
+    <div class="tarjetas-esc">
       <div class="resultado">
         <span class="nro">01</span>
         <div class="txt">
@@ -585,15 +641,13 @@
       <div class="resultado">
         <span class="nro">03</span>
         <div class="txt">
-          <h3>Sabes de dónde sale la plata si decides apretar</h3>
-          <p>Qué gasto se ajusta hoy, qué hay que revisar porque lo firmaste y nunca lo volviste a mirar, y qué no se toca.</p>
+          <h3>Sabes de dónde sale la plata y adónde se va</h3>
         </div>
       </div>
       <div class="resultado">
         <span class="nro">04</span>
         <div class="txt">
-          <h3>La decisión queda tomada de antemano</h3>
-          <p>El día que te pagan, la plata se mueve sola al lugar que decidiste. No vuelves a decidir cada mes con lo que quede.</p>
+          <h3>Tomas decisiones con números reales, no a ciegas</h3>
         </div>
       </div>
     </div>
@@ -603,8 +657,7 @@
 <!-- ============ 4 · QUÉ RECIBES ============ -->
 <section class="banda banda--rosa-fuerte">
   <div class="envase--ancho">
-    <p class="kicker">Cuando se abra la venta</p>
-    <h2 class="titulo-chispa"><svg class="chispa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 14 L9 9"/><path d="M8 19 L11 15"/><path d="M3 6 L8 4"/></svg><span>Esto es lo que entra con tu cupo.</span></h2>
+    <h2 class="titulo-chispa"><span class="chispa"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M3 21 L12 12"/><path d="M10 28 L15 21"/><path d="M2 10 L12 7"/></svg></span><span>Esto es lo que entra con tu cupo.</span></h2>
 
     <div class="cajas">
       <div class="caja">
@@ -613,8 +666,9 @@
           <h3>El taller grabado completo</h3>
           <p>Un solo video. Lo ves cuando puedas, las veces que quieras, durante 6 meses.</p>
         </div>
-        <svg class="icono-caja" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
-          <rect x="5" y="9" width="38" height="30" rx="8"/><path d="M20 19 L30 24 L20 29 Z"/>
+        <svg class="icono-caja" viewBox="0 0 64 56" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="12" y="16" width="40" height="28" rx="10"/><path d="M28 24 L38 30 L28 36 Z"/>
+          <path d="M32 9 V3 M46 13 L50 8 M18 13 L14 8"/>
         </svg>
       </div>
       <div class="caja">
@@ -623,8 +677,11 @@
           <h3>La planilla que calcula sola</h3>
           <p>Prorratea los gastos anuales, saca tu número base y te dice el veredicto. No tienes que armar nada.</p>
         </div>
-        <svg class="icono-caja" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
-          <rect x="8" y="10" width="32" height="24" rx="4"/><path d="M8 18 H40 M20 18 V34 M4 40 H44"/>
+        <svg class="icono-caja" viewBox="0 0 64 56" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="14" y="15" width="36" height="25" rx="3"/>
+          <path d="M14 22 H50 M26 22 V40 M38 22 V40 M14 31 H50"/>
+          <path d="M8 46 H56"/>
+          <path d="M32 9 V3 M47 12 L51 7"/>
         </svg>
       </div>
       <div class="caja">
@@ -633,22 +690,28 @@
           <h3>El checklist mensual</h3>
           <p>La revisión breve que hace que el presupuesto dure más de dos meses.</p>
         </div>
-        <svg class="icono-caja" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="10" y="7" width="28" height="34" rx="5"/><path d="M16 17 l3 3 l5 -6"/><path d="M16 29 l3 3 l5 -6"/><path d="M28 18 h6 M28 30 h6"/>
+        <svg class="icono-caja" viewBox="0 0 64 56" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="18" y="12" width="30" height="38" rx="5"/>
+          <path d="M24 9 V15 M30 9 V15 M36 9 V15 M42 9 V15"/>
+          <path d="M23 25 l3 3 l5 -6"/><path d="M23 36 l3 3 l5 -6"/>
+          <path d="M35 27 h8 M35 38 h8"/>
+          <path d="M54 14 L58 9"/>
         </svg>
       </div>
     </div>
 
     <div class="regalo regalo--ancho regalo--vainilla">
-      <svg class="icono-regalo" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
-        <rect x="7" y="18" width="34" height="22" rx="4"/><path d="M5 18 h38 M24 18 V40"/>
-        <path d="M24 18 c-6 -10 -14 -8 -13 -2 M24 18 c6 -10 14 -8 13 -2"/>
+      <svg class="icono-regalo" viewBox="0 0 64 60" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true">
+        <rect x="12" y="24" width="40" height="28" rx="4" fill="currentColor" fill-opacity="0.16"/>
+        <path d="M9 24 h46 M32 24 V52"/>
+        <path d="M32 24 c-7 -12 -17 -10 -16 -3 M32 24 c7 -12 17 -10 16 -3"/>
+        <path d="M6 12 L2 7 M14 8 L13 2"/>
       </svg>
       <div class="txt">
         <p><b>Solo para la lista de espera:</b> mi set de prompts financieros para cualquier IA.
         Le pegas tus gastos del mes y te los clasifica, te dice en qué te pasaste y qué revisar.
         Es lo que uso yo. No se vende aparte ni va incluido después de la apertura.</p>
-        <p>Apenas pagas, te llega todo de inmediato: el curso completo y el regalo.</p>
+        <p><b>Apenas pagas, te llega todo de inmediato: el curso completo y el regalo.</b></p>
       </div>
     </div>
 

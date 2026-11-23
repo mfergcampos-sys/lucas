@@ -382,6 +382,68 @@
   .escena-unica img { width: 100%; height: auto; display: block; }
 
   /* ---- qué vas a hacer: tarjetas alternadas ---- */
+  /* ---- hero partido: texto a la izquierda, foto a la derecha ---- */
+  .hero--split { position: relative; overflow: hidden; padding-top: 42px; padding-bottom: 42px; text-align: left; }
+  .hero--split::before,
+  .hero--split::after { content: ""; position: absolute; border-radius: 50%; z-index: 0; pointer-events: none; }
+  .hero--split::before { width: 420px; height: 420px; left: -190px; bottom: -170px; background: rgba(255,238,245,0.13); }
+  .hero--split::after  { width: 300px; height: 300px; left: 24%; top: -150px; background: rgba(255,238,245,0.09); }
+
+  .hero-col { position: relative; z-index: 2; }
+  .hero-col h1 { font-size: clamp(2.5rem, 9vw, 4.1rem); }
+  .hero-col .bajada { font-size: 1.12rem; max-width: 22em; margin-top: 20px; }
+  .hero-col .cta { border-radius: 999px; padding: 18px 26px; font-size: 0.95rem; }
+  @media (min-width: 560px) { .hero-col .cta { padding: 22px 44px; font-size: 1.05rem; } }
+  .hero-col .chica { color: #EBD4DD; }
+
+  .hero-foto2 { position: relative; z-index: 1; margin-top: 28px; border-radius: 22px; overflow: hidden; }
+  .hero-foto2 img { width: 100%; height: auto; display: block; }
+
+  .nota-ig {
+    position: relative; z-index: 4; margin: 22px 0 0;
+    display: flex; gap: 14px; align-items: flex-start;
+    background: #FBF4F1; border-radius: 22px; padding: 16px 20px;
+    box-shadow: 0 18px 40px rgba(57,45,49,0.3); transform: rotate(-1.4deg);
+  }
+  .nota-ig img { flex: none; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+  .nota-ig .cuerpo { min-width: 0; }
+  .nota-ig .quien { margin: 0 0 6px; font-size: 0.97rem; color: var(--tinta); }
+  .nota-ig .quien b { font-weight: 700; }
+  .nota-ig .quien span { color: #9C8B91; font-weight: 400; margin-left: 6px; }
+  .nota-ig .dicho { margin: 0; font-size: 1.14rem; line-height: 1.5; color: var(--tinta); }
+  .nota-ig .dicho mark { background: var(--vainilla); color: var(--tinta); padding: 1px 3px; border-radius: 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .nota-ig .acciones { margin: 8px 0 0; font-size: 0.86rem; color: #9C8B91; }
+  .nota-ig .acciones span { margin-right: 18px; }
+
+  .g-hero { position: absolute; color: var(--vainilla); pointer-events: none; z-index: 3; }
+  .g-brillo { width: 42px; color: #FFFFFF; opacity: 0.9; }
+  @media (max-width: 999px) { .g-brillo { display: none; } }
+  .g-raya { display: block; width: 160px; color: var(--vainilla); margin: -2px 0 0 24px; }
+  .g-flecha-hero { display: block; width: 78px; color: var(--vainilla); margin: 22px 0 0 34px; }
+  .g-corazon { width: 56px; color: var(--acento-osc); }
+  @media (min-width: 1000px) { .nota-ig .dicho { font-size: 1.22rem; } }
+  .g-raya svg, .g-flecha-hero svg { width: 100%; height: auto; display: block; }
+  @media (max-width: 999px) { .g-flecha-hero, .g-corazon { display: none; } }
+
+  @media (min-width: 1000px) {
+    .hero--split { display: grid; grid-template-columns: 1fr 50%; padding: 0; }
+    .hero-col {
+      grid-column: 1; grid-row: 1;
+      max-width: 760px; margin-inline: auto 0; width: 100%;
+      padding: 74px 34px 150px 70px; box-sizing: border-box;
+    }
+    .hero-foto2 {
+      grid-column: 2; grid-row: 1;
+      margin: 0; border-radius: 0; height: 100%;
+    }
+    .hero-foto2 img { height: 100%; object-fit: cover; object-position: 52% 18%; }
+    .hero-col h1 { font-size: clamp(2.6rem, 4.6vw, 4rem); }
+    .nota-ig {
+      position: absolute; left: 7%; width: 41%; bottom: 58px; margin: 0;
+      padding: 20px 26px;
+    }
+  }
+
   /* ---- seccion 3: foto a sangre, tarjetas chicas y garabatos ---- */
   .solucion { position: relative; overflow: hidden; padding-block: 62px; }
   .solucion > .envase--ancho { position: relative; z-index: 2; }
@@ -512,39 +574,56 @@
 <body>
 
 <!-- ============ 1 · HERO ============ -->
-<header class="banda banda--vino hero hero--centro">
-  <div class="envase--ancho">
-    <div>
-      <p class="kicker pildora">Lista de espera · Taller grabado</p>
-      <h1>Que no te falte la <span class="destacar">plata</span> a fin de mes.</h1>
-      <p class="bajada" style="margin-top:22px">
-        El taller donde armas tu presupuesto real con tu propia planilla: calculas cuánto
-        necesitas para funcionar, en qué estado estás hoy y cómo llegar a fin de mes sin
-        que te falte la plata.
-      </p>
+<header class="banda banda--vino hero hero--split">
+  <div class="hero-col">
+    <p class="kicker pildora">Lista de espera · Taller grabado</p>
 
-      <p class="oferta">
-        Se abre el <strong>lunes 30 de noviembre</strong> a <strong>$17.000</strong>. Después queda en $27.000.
-        <span class="solo">Ese precio es solo para quienes estén en la lista.</span>
-      </p>
+    <h1>Que no te falte la <span class="destacar">plata</span> a fin de mes.</h1>
 
-      <div class="bloque-cta">
-        <a class="cta" href="https://flycrew.com/lanzamiento-que-no-te-falten-las-lu-9693">Quiero mi cupo a $17.000 →</a>
-        <p class="chica">Te escribo el 30 de noviembre con tu link y tu precio.</p>
-      </div>
+    <p class="bajada">
+      El taller donde armas tu presupuesto real con tu propia planilla: calculas cuánto
+      necesitas para funcionar, en qué estado estás hoy y cómo llegar a fin de mes sin
+      que te falte la plata.
+    </p>
 
-      <div class="regalo">
-        <p>🎁 <b>Solo para la lista:</b> mi set de prompts financieros, para que cualquier IA
-        —Claude, ChatGPT, Gemini— te ordene los gastos del mes.</p>
-        <p>Apenas pagas, te llega todo de inmediato: el curso completo y el regalo.</p>
-      </div>
+    <div class="bloque-cta">
+      <a class="cta" href="https://flycrew.com/lanzamiento-que-no-te-falten-las-lu-9693">Quiero mi cupo a $17.000 →</a>
+      <p class="chica">Te escribo el 30 de noviembre con tu link y tu precio.</p>
     </div>
 
-    <div class="hero-banner">
-      <img src="img/fer-perfil.jpg" alt="Fer, dentista y creadora de PrimeroFer">
-      <p class="mano">Primero tu número.<br>Después todo lo demás.</p>
-    </div>
+    <span class="g-hero g-brillo" style="top:84px; right:46px">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M4 18 L13 10"/><path d="M12 26 L16 19"/><path d="M3 8 L13 5"/></svg>
+    </span>
+
+    <span class="g-raya">
+      <svg viewBox="0 0 150 16" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M4 11 C34 3 108 3 146 9"/></svg>
+    </span>
+
+    <span class="g-flecha-hero">
+      <svg viewBox="0 0 76 56" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 4 C2 30 22 46 68 44"/><path d="M57 34 L70 44 L57 52"/>
+      </svg>
+    </span>
   </div>
+
+  <div class="hero-foto2">
+    <img src="img/fer-perfil.jpg" alt="Fer, dentista y creadora de PrimeroFer">
+  </div>
+
+  <span class="g-hero g-corazon" style="top:34px; right:5%">
+    <svg viewBox="0 0 56 50" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true">
+      <path d="M28 46 C8 32 3 22 7 14 C11 5 23 5 28 15 C33 5 45 5 49 14 C53 22 48 32 28 46 Z"/>
+    </svg>
+  </span>
+
+  <figure class="nota-ig">
+    <img src="img/ava-alegorima.jpg" alt="">
+    <div class="cuerpo">
+      <p class="quien"><b>alegorima</b> <span>1 sem</span></p>
+      <p class="dicho"><mark>Logré hacer por fin un presupuesto que funciona ❤️</mark></p>
+      <p class="acciones"><span>Responder</span><span>Ocultar</span></p>
+    </div>
+  </figure>
 </header>
 
 <!-- ============ 2 · AGITACIÓN ============ -->

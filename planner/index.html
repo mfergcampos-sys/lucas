@@ -1,1029 +1,608 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Que no te falten las lucas — Taller grabado</title>
-<meta name="description" content="El taller grabado ya está disponible: $17.000 hasta el domingo 7 de diciembre, después queda en $27.000. Calcula cuánto necesitas para funcionar y llega a fin de mes sin que te falte la plata.">
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu 2027 realista</title>
 <meta property="og:type" content="website">
-<meta property="og:title" content="Que no te falten las lucas — Taller grabado">
-<meta property="og:description" content="Ya disponible. $17.000 hasta el domingo 7 de diciembre, después queda en $27.000.">
-<meta property="og:image" content="https://primerofer.com/img/fer-perfil.jpg">
-<meta property="og:url" content="https://primerofer.com/">
-<meta property="og:locale" content="es_CL">
+<meta property="og:title" content="Tu 2027 realista — cuántas metas te caben">
+<meta property="og:description" content="Pon las horas que recuperaste y te muestro cuántas de tus metas caben de verdad el próximo año.">
+<meta property="og:image" content="https://primerofer.com/img/fer-mesa-ancha.jpg">
 <meta name="twitter:card" content="summary_large_image">
-
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1457481122484720');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1457481122484720&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
-
-<!--
-  ============================== ESTADO DE LA PÁGINA ==============================
-  Desde el 2026-12-03 esta página vende el taller grabado directo. Los cuatro
-  botones apuntan al checkout publicado de Flycrew:
-
-      https://flycrew.com/que-no-te-falte-la-plata-taller-gra-9923
-
-  PENDIENTE: el lunes 8 de diciembre sube el precio. Hay que cambiar $17.000 por
-  $27.000 en los cuatro botones, en el bloque de números, en las dos preguntas
-  frecuentes, en el cierre y en los metadatos, y borrar la fecha tope del
-  domingo 7.
-
-  El Evento de lista de espera (lanzamiento-que-no-te-falten-las-lu-9693) ya no
-  se usa y no está enlazado desde ninguna parte. La página del taller en vivo
-  del 2 de noviembre quedó archivada en /taller-en-vivo/, también sin enlaces.
-  ================================================================================
--->
-
+<meta name="claude:search" content="Planificador interactivo de metas para el año 2027. Pones las horas que recuperas al cortar, delegar y automatizar, eliges tus metas con las horas que cada una pide de verdad, y la pagina te resta y te marca cuales caben y cuales no. Fondo crema con un bloque vino arriba, amarillo de acento y titulos en serif. Tambien llamado planner de metas, planificador de ano nuevo o calculadora de tiempo libre.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Karla:wght@400;500;700&family=Caveat:wght@500;600&display=swap">
-
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Karla:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
-  /* Paleta de marca de Fer — la misma de la página del taller, a propósito. */
-  :root {
-    color-scheme: light;
-    --crema:        #FAF6F2;
-    --rosa:         #F5DDE3;
-    --rosa-suave:   #FBEEF1;
-    --vainilla:     #FFF0B8;
-    --tinta:        #392D31;
-    --tinta-suave:  #7C6A70;
-    --acento:       #A74F6E;
-    --acento-osc:   #8C3F5B;
-    --papel:        #FFFFFF;
-    --linea:        #E7D9DD;
+/* Paleta y tipografias de primerofer.com (taller "Que no te falten las lucas"):
+   vino #A74F6E, tinta #392D31, crema #FAF6F2, amarillo #FFF0B8, rosa #F0DDE4,
+   Fraunces para titulo y Karla para cuerpo.
+   Layout: bloque vino arriba como la landing, resto crema, saldo fijo abajo. */
+:root {
+  color-scheme: light;
+  --vino: #A74F6E;
+  --vino-hondo: #8C3F5B;
+  --tinta: #392D31;
+  --crema: #FAF6F2;
+  --papel: #FFFFFF;
+  --amarillo: #FFF0B8;
+  --rosa: #F0DDE4;
+  --rosa-tenue: #FDF6F8;
+  --borde: #E8DCE1;
+  --suave: #7C6A70;
+  --display: "Fraunces", Georgia, serif;
+  --cuerpo: "Karla", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mano: "Caveat", cursive;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--crema);
+  color: var(--tinta);
+  font-family: var(--cuerpo);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.hoja {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 0 0 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+.hoja > :not(header) { margin-left: 20px; margin-right: 20px; }
 
-    --display: "Fraunces", "Iowan Old Style", Georgia, serif;
-    --texto:   "Karla", "Helvetica Neue", Arial, sans-serif;
-    --mano:    "Caveat", "Bradley Hand", cursive;
+header {
+  background: var(--vino);
+  color: var(--crema);
+  padding: 44px 24px 48px;
+  border-radius: 0 0 28px 28px;
+}
+h1 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(2.2rem, 10vw, 3.1rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  margin: 0;
+  text-wrap: balance;
+}
+h1 em { font-style: normal; color: var(--amarillo); }
 
-    --gutter: 20px;
-    --ancho-texto: 660px;
-    --ancho-ancho: 1000px;
-  }
+h2 {
+  font-family: var(--cuerpo);
+  font-weight: 700;
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--vino);
+  margin: 0 0 14px;
+}
+.paso { border-top: 1px solid var(--borde); padding-top: 24px; }
+.paso-num {
+  display: inline-block;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 0.74rem;
+  color: var(--suave);
+  margin-right: 8px;
+}
 
-  * { box-sizing: border-box; }
+/* Paso 1 — las tres bolsas del audit */
+.audit { display: flex; gap: 8px; }
+.campo { flex: 1; display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.campo label {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--suave);
+  text-align: center;
+}
+.campo input {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.85rem;
+  width: 100%;
+  padding: 8px 2px;
+  color: var(--tinta);
+  background: var(--papel);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.campo input:focus-visible { outline: 2px solid var(--vino); outline-offset: 2px; }
+.total { display: flex; align-items: baseline; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+.total-num {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 2.6rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(transparent 60%, var(--amarillo) 60%, var(--amarillo) 97%, transparent 97%);
+  padding: 0 5px;
+}
+.total-txt { font-size: 0.92rem; color: var(--suave); }
+.ayuda {
+  margin: 18px 0 0;
+  font-size: 0.87rem;
+  color: var(--suave);
+  background: var(--rosa-tenue);
+  border: 1px solid var(--rosa);
+  padding: 14px 16px;
+  border-radius: 16px;
+}
+.ayuda b { color: var(--tinta); font-weight: 600; }
 
-  body {
-    margin: 0;
-    background: var(--crema);
-    color: var(--tinta);
-    font-family: var(--texto);
-    font-size: 17px;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
+/* Paso 2 — el catalogo */
+.lista { display: flex; flex-direction: column; gap: 8px; }
+.meta {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--papel);
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  padding: 14px 15px;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  transition: border-color 0.15s, background 0.15s;
+}
+.meta:hover { border-color: var(--vino); }
+.meta:focus-visible { outline: 2px solid var(--vino); outline-offset: 2px; }
+.meta[aria-pressed="true"] { border-color: var(--vino); background: var(--rosa-tenue); }
+.tilde {
+  flex: none;
+  width: 21px; height: 21px;
+  margin-top: 2px;
+  border: 1.5px solid var(--borde);
+  background: var(--papel);
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  color: var(--tinta);
+}
+.meta[aria-pressed="true"] .tilde { background: var(--amarillo); border-color: var(--amarillo); }
+.meta-texto { flex: 1; min-width: 0; }
+.meta-nombre { display: block; font-weight: 600; }
+.meta-porque { display: block; font-size: 0.83rem; color: var(--suave); margin-top: 3px; line-height: 1.45; }
+.meta-horas {
+  flex: none;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--vino);
+  font-size: 0.95rem;
+  padding-top: 1px;
+}
 
-  img { max-width: 100%; display: block; }
+/* meta propia */
+.propia { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.propia input {
+  font: inherit;
+  background: var(--papel);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  padding: 12px 14px;
+  color: var(--tinta);
+}
+.propia input:focus-visible { outline: 2px solid var(--vino); outline-offset: 1px; }
+#nombre-propio { flex: 1; min-width: 150px; }
+#horas-propias { width: 86px; text-align: center; font-variant-numeric: tabular-nums; }
+.propia button {
+  font: inherit;
+  font-weight: 700;
+  background: var(--papel);
+  border: 1.5px solid var(--vino);
+  color: var(--vino);
+  border-radius: 999px;
+  padding: 12px 20px;
+  cursor: pointer;
+}
+.propia button:hover { background: var(--vino); color: var(--crema); }
 
-  .banda { padding-block: 76px; padding-inline: var(--gutter); }
-  .banda--crema  { background: var(--crema); }
-  .banda--rosa   { background: var(--rosa-suave); }
-  .banda--papel  { background: var(--papel); }
-  .banda--tinta  { background: var(--tinta); color: var(--crema); }
+/* Paso 3 — el reparto */
+.reparto { display: flex; flex-direction: column; gap: 8px; }
+.fila {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 15px;
+  border-radius: 16px;
+  background: var(--papel);
+  border: 1px solid var(--borde);
+}
+.fila.cabe { border-left: 4px solid var(--amarillo); }
+.fila.no-cabe { border-left: 4px solid var(--vino); background: var(--rosa-tenue); }
+.fila.no-cabe .f-nombre { text-decoration: line-through; text-decoration-thickness: 1px; color: var(--suave); }
+.f-texto { flex: 1; min-width: 0; }
+.f-nombre { font-weight: 600; }
+.f-nota { font-size: 0.81rem; color: var(--suave); margin-top: 2px; }
+.f-nota.falta { color: var(--vino); font-weight: 600; }
+.f-horas { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 0.9rem; color: var(--suave); }
+.mover { display: flex; flex-direction: column; gap: 2px; }
+.mover button {
+  background: none;
+  border: none;
+  color: var(--suave);
+  cursor: pointer;
+  font-size: 11px;
+  line-height: 1;
+  padding: 3px 4px;
+  border-radius: 4px;
+}
+.mover button:hover { color: var(--vino); }
+.mover button:disabled { opacity: 0.3; cursor: default; }
+.vacio { color: var(--suave); font-size: 0.92rem; }
 
-  .envase       { max-width: var(--ancho-texto); margin-inline: auto; }
-  .envase--ancho{ max-width: var(--ancho-ancho); margin-inline: auto; }
+.veredicto {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.2rem;
+  line-height: 1.45;
+  margin: 20px 0 0;
+  text-wrap: balance;
+}
+.veredicto b {
+  font-weight: 700;
+  background: linear-gradient(transparent 62%, var(--amarillo) 62%, var(--amarillo) 97%, transparent 97%);
+}
+.copiar {
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.86rem;
+  background: var(--amarillo);
+  color: var(--tinta);
+  border: none;
+  border-radius: 999px;
+  padding: 17px 20px;
+  cursor: pointer;
+  width: 100%;
+}
+.copiar:hover { filter: brightness(0.97); }
+.firma {
+  font-family: var(--mano);
+  font-size: 1.4rem;
+  color: var(--vino);
+  text-align: center;
+  margin: 0;
+}
 
-  h1, h2, h3 {
-    font-family: var(--display);
-    font-weight: 600;
-    line-height: 1.12;
-    text-wrap: balance;
-    margin: 0;
-  }
-  h1 { font-size: clamp(2.4rem, 8vw, 4rem); letter-spacing: -0.02em; }
-  h2 { font-size: clamp(2.1rem, 6.2vw, 3.2rem); letter-spacing: -0.015em; }
-  h3 { font-size: 1.12rem; letter-spacing: -0.005em; }
-  p  { margin: 0 0 1em; }
-  p:last-child { margin-bottom: 0; }
-
-  .kicker {
-    font-family: var(--texto);
-    font-size: 0.74rem;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--acento);
-    margin: 0 0 18px;
-  }
-
-  .marca {
-    background: linear-gradient(transparent 58%, var(--vainilla) 58%, var(--vainilla) 94%, transparent 94%);
-    padding-inline: 2px;
-  }
-
-  .bajada { font-size: 1.16rem; color: var(--tinta-suave); max-width: 36em; }
-
-  /* ---- botón ---- */
-  .cta {
-    display: inline-block;
-    background: var(--acento);
-    color: var(--crema);
-    font-family: var(--texto);
-    font-weight: 700;
-    font-size: 1rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    text-decoration: none;
-    padding: 19px 38px;
-    border-radius: 10px;
-    transition: background 0.18s ease, transform 0.18s ease;
-  }
-  .cta:hover { background: var(--acento-osc); transform: translateY(-1px); }
-  .cta:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
-  .cta--ancho { display: block; text-align: center; padding-inline: 20px; }
-  .bloque-cta { margin-top: 32px; }
-  .chica { font-size: 0.86rem; color: var(--tinta-suave); margin-top: 14px; }
-
-  /* ---- hero ---- */
-  .hero { padding-top: 56px; padding-bottom: 60px; }
-  .hero-grid { display: grid; gap: 36px; align-items: center; }
-  .hero-foto {
-    background: var(--rosa);
-    border-radius: 16px;
-    overflow: hidden;
-    min-height: 320px;
-    position: relative;
-  }
-  .hero-foto img { width: 100%; height: 100%; object-fit: cover; }
-  .hero-foto .mano {
-    position: absolute; left: 22px; right: 22px; bottom: 20px;
-    font-family: var(--mano); font-size: clamp(1.25rem, 3.4vw, 1.6rem);
-    line-height: 1.25; color: var(--crema);
-    text-shadow: 0 2px 14px rgba(57,45,49,0.75);
-    margin: 0;
-  }
-  @media (min-width: 900px) {
-    .hero-grid { grid-template-columns: 1.15fr 0.85fr; gap: 56px; }
-    .hero-foto { min-height: 520px; }
-  }
-
-  /* ---- la oferta del hero ---- */
-  .oferta {
-    margin-top: 28px;
-    border-top: 1px solid var(--linea);
-    border-bottom: 1px solid var(--linea);
-    padding: 20px 0;
-    font-size: 1.05rem;
-  }
-  .oferta strong { color: var(--acento); }
-  .oferta .solo { display: block; font-size: 0.93rem; color: var(--tinta-suave); margin-top: 4px; }
-
-  /* ---- caja del regalo ---- */
-  .regalo {
-    margin-top: 24px;
-    background: var(--rosa-suave);
-    border: 1px solid var(--rosa);
-    border-radius: 12px;
-    padding: 24px 24px;
-    font-size: 0.99rem;
-  }
-  .regalo b { color: var(--acento); }
-  .regalo p { margin: 0; }
-  .regalo p + p { margin-top: 10px; }
-  .regalo--ancho { margin-top: 26px; }
-
-  /* ---- sección de dolor ---- */
-  .lista-lineas { list-style: none; padding: 0; margin: 44px 0 0; border-top: 1px solid var(--linea); }
-  .lista-lineas li { padding: 22px 0; border-bottom: 1px solid var(--linea); }
-  .lista-lineas .dicho { font-family: var(--display); font-weight: 600; font-size: 1.22rem; display: block; margin-bottom: 7px; line-height: 1.25; }
-  .lista-lineas .resp { color: var(--tinta-suave); font-size: 0.99rem; }
-
-  .remate {
-    margin-top: 56px; padding-top: 44px;
-    border-top: 1px solid var(--linea);
-    font-family: var(--display);
-    font-size: clamp(1.6rem, 4.6vw, 2.6rem);
-    font-weight: 600;
-    line-height: 1.16;
-    letter-spacing: -0.015em;
-  }
-  .remate span { color: var(--acento); display: block; }
-
-  /* ---- beneficios ---- */
-  .resultados { display: grid; gap: 0; margin-top: 44px; }
-  @media (min-width: 800px) { .resultados { grid-template-columns: 1fr 1fr; column-gap: 56px; } }
-  .resultado { border-top: 1px solid var(--linea); padding: 24px 0; }
-  .resultado .nro {
-    font-family: var(--display); font-weight: 700; font-size: 0.9rem;
-    color: var(--acento); display: block; margin-bottom: 8px;
-  }
-  .resultado h3 { margin-bottom: 8px; font-size: 1.22rem; }
-  .resultado p { margin: 0; color: var(--tinta-suave); font-size: 0.99rem; }
-
-  .transicion { font-size: 1.1rem; color: var(--tinta-suave); margin-bottom: 26px; }
-
-  /* ---- cajas numeradas (qué recibes) ---- */
-  .cajas { display: grid; gap: 18px; margin-top: 44px; }
-  @media (min-width: 760px) { .cajas { grid-template-columns: repeat(3, 1fr); } }
-  .caja {
-    border: 1px solid var(--linea);
-    border-radius: 12px;
-    padding: 28px 26px;
-    background: var(--papel);
-  }
-  .caja .nro {
-    font-family: var(--display); font-weight: 700; font-size: 1.05rem;
-    color: var(--acento); display: block; margin-bottom: 14px;
-  }
-  .caja h3 { margin-bottom: 8px; }
-  .caja p { margin: 0; font-size: 0.95rem; color: var(--tinta-suave); }
-
-  /* ---- testimonios ---- */
-  .testi .quien { display: flex; align-items: center; gap: 11px; margin: 0; }
-  .testi .ini {
-    width: 34px; height: 34px; border-radius: 50%;
-    background: var(--rosa); color: var(--acento);
-    font-family: var(--display); font-weight: 700; font-size: 0.95rem;
-    display: flex; align-items: center; justify-content: center; flex: none;
-  }
-  .testi .arroba { font-weight: 700; font-size: 0.93rem; }
-  .testi .fuente { font-size: 0.85rem; color: var(--tinta-suave); }
-
-  /* ---- para quién ---- */
-  .duo { display: grid; gap: 20px; margin-top: 44px; }
-  @media (min-width: 760px) { .duo { grid-template-columns: 1fr 1fr; } }
-  .panel { border-radius: 14px; padding: 30px 28px; }
-  .panel--si { background: var(--papel); border: 2px solid var(--acento); }
-  .panel--no { background: var(--papel); border: 1px solid var(--linea); }
-  .panel h3 { font-size: 1.3rem; margin-bottom: 18px; }
-  .panel ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
-  .panel li { display: grid; grid-template-columns: 20px 1fr; gap: 12px; font-size: 0.97rem; }
-  .panel--si li::before { content: "✓"; color: var(--acento); font-weight: 700; }
-  .panel--no li::before { content: "—"; color: var(--tinta-suave); }
-  .panel-pie { margin-top: 36px; font-size: 1.02rem; }
-
-  /* ---- FAQ ---- */
-  .faq { margin-top: 40px; }
-  details { border-top: 1px solid var(--linea); padding: 22px 0; }
-  details:last-child { border-bottom: 1px solid var(--linea); }
-  summary {
-    font-family: var(--display); font-weight: 600; font-size: 1.08rem;
-    cursor: pointer; list-style: none; display: flex;
-    justify-content: space-between; align-items: center; gap: 16px;
-  }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; color: var(--acento); font-size: 1.5rem; font-family: var(--texto); flex: none; line-height: 1; }
-  details[open] summary::after { content: "–"; }
-  details p { margin: 14px 0 0; font-size: 0.98rem; color: var(--tinta-suave); max-width: 46em; }
-  summary:focus-visible { outline: 3px solid var(--acento); outline-offset: 4px; border-radius: 4px; }
-
-  /* ---- cierre ---- */
-  .cierre { text-align: center; }
-  .cierre h2 { color: var(--crema); }
-  .cierre p { color: var(--rosa-suave); }
-  .cierre .kicker { color: var(--rosa); }
-  .cierre .cta { background: var(--crema); color: var(--tinta); }
-  .cierre .cta:hover { background: var(--rosa); }
-  .cierre .cta:focus-visible { outline-color: var(--rosa); }
-  .cierre .chica { color: var(--rosa); }
-  .firma { font-family: var(--mano); font-size: 1.5rem; color: var(--vainilla); margin-top: 40px; }
-  .firma span { display: block; color: var(--rosa); font-size: 1.15rem; margin-top: 4px; }
-
-  /* ---- banda de color pleno (el bloque vino) ---- */
-  .banda--vino { background: var(--acento-osc); color: var(--crema); }
-  .banda--vino .kicker { color: var(--vainilla); }
-  .banda--vino .bajada { color: #F0DDE4; }
-  .banda--vino .cta { background: var(--vainilla); color: var(--tinta); }
-  .banda--vino .cta:hover { background: var(--crema); }
-  .banda--vino .chica { color: #E2C3D0; }
-  .banda--vino h2 { color: var(--crema); }
-
-  .pildora {
-    display: inline-block;
-    border: 1px solid rgba(250,246,242,0.45);
-    border-radius: 999px;
-    padding: 8px 18px;
-    margin: 0 0 24px;
-  }
-  .destacar { color: var(--vainilla); }
-
-  /* ---- hero centrado ---- */
-  .hero--centro { text-align: center; padding-top: 52px; padding-bottom: 60px; }
-  .hero--centro h1 { font-size: clamp(2.7rem, 10vw, 4.6rem); }
-  .hero--centro .bajada { margin-inline: auto; font-size: 1.2rem; max-width: 20em; }
-  .hero--centro .oferta { max-width: 32em; margin-inline: auto; border-color: rgba(250,246,242,0.32); }
-  .hero--centro .oferta strong { color: var(--vainilla); }
-  .hero--centro .oferta .solo { color: #E2C3D0; }
-  .hero--centro .regalo {
-    max-width: 32em; margin-inline: auto; text-align: left;
-    background: rgba(250,246,242,0.10); border-color: rgba(250,246,242,0.3);
-  }
-  .hero--centro .regalo b { color: var(--vainilla); }
-  .hero-banner {
-    position: relative; margin: 42px auto 0; max-width: 420px;
-    border-radius: 20px; overflow: hidden; background: var(--acento);
-    box-shadow: 0 20px 44px rgba(57,45,49,0.3);
-  }
-  .hero-banner img { width: 100%; height: auto; aspect-ratio: 1086 / 1448; object-fit: cover; display: block; }
-  .hero-banner::after {
-    content: ""; position: absolute; inset: auto 0 0 0; height: 42%;
-    background: linear-gradient(to top, rgba(57,45,49,0.78), rgba(57,45,49,0));
-    pointer-events: none;
-  }
-  .hero-banner .mano {
-    position: absolute; left: 24px; right: 24px; bottom: 22px; margin: 0; z-index: 2;
-    font-family: var(--mano); font-size: clamp(1.3rem, 3.6vw, 1.7rem); line-height: 1.22;
-    color: var(--crema); text-shadow: 0 2px 16px rgba(57,45,49,0.8); text-align: left;
-  }
-
-
-  .banda--rosa-fuerte { background: var(--rosa); }
-
-  /* ---- bloque de cifras ---- */
-  .numeros { display: grid; gap: 30px; margin-top: 40px; }
-  @media (min-width: 760px) { .numeros { grid-template-columns: repeat(3, 1fr); gap: 38px; } }
-  .numeros p { margin: 10px 0 0; color: #F0DDE4; font-size: 0.98rem; }
-  .cifra {
-    font-family: var(--display); font-weight: 700; line-height: 1;
-    font-size: clamp(2.8rem, 10vw, 3.8rem); color: var(--vainilla); display: block;
-  }
-
-  /* ---- banda tinta: la sección oscura ---- */
-  .banda--tinta .kicker { color: var(--vainilla); }
-  .banda--tinta .bajada { color: #CDBCC2; }
-  .banda--tinta .lista-lineas { border-color: rgba(250,246,242,0.22); }
-  .banda--tinta .lista-lineas li { border-color: rgba(250,246,242,0.22); }
-  .banda--tinta .lista-lineas .resp { color: #CDBCC2; }
-  .banda--tinta .remate { border-color: rgba(250,246,242,0.22); }
-  .banda--tinta .remate span { color: var(--vainilla); }
-
-  /* ---- beneficios en tarjeta ---- */
-  .resultados--tarjetas { gap: 16px; margin-top: 40px; }
-  @media (min-width: 800px) { .resultados--tarjetas { column-gap: 16px; } }
-  .resultados--tarjetas .resultado {
-    border: 1px solid var(--linea);
-    border-radius: 18px; background: var(--papel); padding: 26px 24px;
-    box-shadow: 0 6px 18px rgba(57,45,49,0.05);
-  }
-
-  /* ---- caja del regalo en vainilla ---- */
-  .regalo--vainilla { background: var(--vainilla); border-color: #EDD98C; }
-  .regalo--vainilla b { color: var(--acento-osc); }
-
-
-  /* ---- es para ti, con foto ---- */
-  .conmigo { display: grid; gap: 24px; margin-top: 40px; }
-  @media (min-width: 900px) { .conmigo { grid-template-columns: 1fr 0.62fr; gap: 34px; align-items: start; } }
-  .conmigo-foto { border-radius: 16px; overflow: hidden; background: var(--rosa); }
-  .conmigo-foto img { width: 100%; height: 100%; object-fit: cover; max-height: 520px; }
-  .panel--si { background: var(--vainilla); border-color: #EDD98C; }
-
-  /* ---- cierre con fotos ---- */
-  .grilla-ig { max-width: 430px; margin: 32px auto 0; border-radius: 16px; overflow: hidden; box-shadow: 0 16px 36px rgba(57,45,49,0.28); }
-  .grilla-ig img { width: 100%; height: auto; }
-  .cierre--vino .cta { background: var(--vainilla); color: var(--tinta); }
-  .cierre--vino .cta:hover { background: var(--crema); }
-  .cierre--vino p { color: #F0DDE4; }
-  .cierre--vino .kicker { color: var(--vainilla); }
-  .cierre--vino .chica { color: #E2C3D0; }
-
-  /* ---- testimonios: una sola imagen ---- */
-  .escena-unica {
-    margin: 40px auto 0; max-width: 760px;
-    border-radius: 20px; overflow: hidden;
-    box-shadow: 0 18px 40px rgba(57,45,49,0.16);
-  }
-  .escena-unica img { width: 100%; height: auto; display: block; }
-
-  /* ---- qué vas a hacer: tarjetas alternadas ---- */
-  /* ---- seccion 2: las quejas, en tarjetas ---- */
-  .quejas { position: relative; overflow: hidden; }
-  .quejas > .envase--ancho { position: relative; z-index: 2; }
-  .quejas::before {
-    content: ""; position: absolute; right: -140px; top: 40px;
-    width: 320px; height: 320px; border-radius: 50%;
-    background: rgba(250,246,242,0.045); z-index: 0;
-  }
-  .quejas::after {
-    content: ""; position: absolute; left: -120px; bottom: -120px;
-    width: 280px; height: 280px; border-radius: 50%;
-    background: rgba(245,221,227,0.05); z-index: 0;
-  }
-
-  .tarjetas-quejas { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 36px; list-style: none; padding: 0; }
-  .tarjetas-quejas li {
-    flex: 1 1 100%; display: flex; gap: 14px; align-items: flex-start;
-    background: rgba(250,246,242,0.06); border: 1px solid rgba(250,246,242,0.13);
-    border-radius: 22px; padding: 20px 22px;
-  }
-  .tarjetas-quejas li:nth-child(2),
-  .tarjetas-quejas li:nth-child(3) { background: rgba(245,221,227,0.1); border-color: rgba(245,221,227,0.2); }
-  .tarjetas-quejas .marca {
-    flex: none; width: 42px; height: 42px; border-radius: 50%;
-    background: var(--vainilla); color: var(--tinta);
-    display: flex; align-items: center; justify-content: center;
-  }
-  .tarjetas-quejas .marca svg { width: 20px; height: 20px; }
-  .tarjetas-quejas .txt { min-width: 0; }
-  .tarjetas-quejas .dicho {
-    font-family: var(--display); font-weight: 600; font-size: 1.1rem;
-    display: block; margin-bottom: 7px; line-height: 1.3; color: var(--crema);
-  }
-  .tarjetas-quejas .resp { color: #CDBCC2; font-size: 0.93rem; }
-  .banda--tinta .chispa { color: var(--vainilla); }
-
-  @media (min-width: 900px) {
-    .tarjetas-quejas li:nth-child(1) { flex: 0 1 calc(50% - 8px); }
-    .tarjetas-quejas li:nth-child(2) { flex: 0 1 calc(50% - 8px); margin-top: 22px; }
-    .tarjetas-quejas li:nth-child(3) { flex: 0 1 calc(46% - 8px); margin-left: 3%; }
-    .tarjetas-quejas li:nth-child(4) { flex: 0 1 calc(48% - 8px); margin-top: 18px; }
-  }
-
-  .remate--caja {
-    margin-top: 40px; padding: 24px 28px;
-    border: 1px solid rgba(255,240,184,0.4); border-radius: 20px;
-    background: rgba(255,240,184,0.07);
-    display: flex; gap: 16px; align-items: flex-start;
-  }
-  .remate--caja .chispa { margin-top: 4px; width: 32px; color: var(--vainilla); }
-  .remate--caja p { margin: 0; font-family: var(--display); font-weight: 600; font-size: 1.24rem; line-height: 1.3; }
-  .remate--caja p span { color: var(--vainilla); display: block; margin-top: 6px; font-weight: 400; font-family: var(--texto); font-size: 1.02rem; line-height: 1.5; }
-
-  /* ---- hero partido: texto a la izquierda, foto a la derecha ---- */
-  .hero--split { position: relative; overflow: hidden; padding-top: 42px; padding-bottom: 42px; text-align: left; }
-  .hero--split::before,
-  .hero--split::after { content: ""; position: absolute; border-radius: 50%; z-index: 0; pointer-events: none; }
-  .hero--split::before { width: 420px; height: 420px; left: -190px; bottom: -170px; background: rgba(255,238,245,0.13); }
-  .hero--split::after  { width: 300px; height: 300px; left: 24%; top: -150px; background: rgba(255,238,245,0.09); }
-
-  .hero-col { position: relative; z-index: 2; }
-  .hero-col h1 { font-size: clamp(2.5rem, 9vw, 4.1rem); }
-  .hero-col .bajada { font-size: 1.12rem; max-width: 22em; margin-top: 20px; }
-  .hero-col .cta { border-radius: 999px; padding: 18px 26px; font-size: 0.95rem; }
-  @media (min-width: 560px) { .hero-col .cta { padding: 22px 44px; font-size: 1.05rem; } }
-  .hero-col .chica { color: #EBD4DD; }
-
-  .hero-foto2 { position: relative; z-index: 1; margin-top: 28px; border-radius: 22px; overflow: hidden; }
-  .hero-foto2 img { width: 100%; height: auto; display: block; }
-
-  .nota-ig {
-    position: relative; z-index: 4; margin: 22px 0 0;
-    display: flex; gap: 14px; align-items: flex-start;
-    background: #FBF4F1; border-radius: 22px; padding: 16px 20px;
-    box-shadow: 0 18px 40px rgba(57,45,49,0.3); transform: rotate(-1.4deg);
-  }
-  .nota-ig img { flex: none; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
-  .nota-ig .cuerpo { min-width: 0; }
-  .nota-ig .quien { margin: 0 0 6px; font-size: 0.97rem; color: var(--tinta); }
-  .nota-ig .quien b { font-weight: 700; }
-  .nota-ig .quien span { color: #9C8B91; font-weight: 400; margin-left: 6px; }
-  .nota-ig .dicho { margin: 0; font-size: 1.14rem; line-height: 1.5; color: var(--tinta); }
-  .nota-ig .dicho mark { background: var(--vainilla); color: var(--tinta); padding: 1px 3px; border-radius: 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-  .nota-ig .acciones { margin: 8px 0 0; font-size: 0.86rem; color: #9C8B91; }
-  .nota-ig .acciones span { margin-right: 18px; }
-
-  .g-hero { position: absolute; color: var(--vainilla); pointer-events: none; z-index: 3; }
-  .g-brillo { width: 42px; color: #FFFFFF; opacity: 0.9; }
-  @media (max-width: 999px) { .g-brillo { display: none; } }
-  .g-raya { display: block; width: 160px; color: var(--vainilla); margin: -2px 0 0 24px; }
-  .g-flecha-hero { display: block; width: 78px; color: var(--vainilla); margin: 22px 0 0 34px; }
-  .g-corazon { width: 56px; color: var(--acento-osc); }
-  @media (min-width: 1000px) { .nota-ig .dicho { font-size: 1.22rem; } }
-  .g-raya svg, .g-flecha-hero svg { width: 100%; height: auto; display: block; }
-  @media (max-width: 999px) { .g-flecha-hero, .g-corazon { display: none; } }
-
-  @media (min-width: 1000px) {
-    .hero--split { display: grid; grid-template-columns: 1fr 50%; padding: 0; }
-    .hero-col {
-      grid-column: 1; grid-row: 1;
-      max-width: 760px; margin-inline: auto 0; width: 100%;
-      padding: 74px 34px 150px 70px; box-sizing: border-box;
-    }
-    .hero-foto2 {
-      grid-column: 2; grid-row: 1;
-      margin: 0; border-radius: 0; height: 100%;
-    }
-    .hero-foto2 img { height: 100%; object-fit: cover; object-position: 52% 18%; }
-    .hero-col h1 { font-size: clamp(2.6rem, 4.6vw, 4rem); }
-    .nota-ig {
-      position: absolute; left: 7%; width: 41%; bottom: 58px; margin: 0;
-      padding: 20px 26px;
-    }
-  }
-
-  /* ---- seccion 3: foto a sangre, tarjetas chicas y garabatos ---- */
-  .solucion { position: relative; overflow: hidden; padding-block: 62px; }
-  .solucion > .envase--ancho { position: relative; z-index: 2; }
-  .solucion::before {
-    content: ""; position: absolute; left: -130px; top: 46%;
-    width: 300px; height: 300px; border-radius: 50%;
-    background: #F3DCE3; z-index: 0;
-  }
-  .solucion-foto { margin: 26px 0 4px; border-radius: 20px; overflow: hidden; }
-  @media (min-width: 1000px) { .solucion h2 { font-size: clamp(2rem, 3.2vw, 2.9rem); } }
-  .solucion-foto img { width: 100%; height: auto; }
-
-  .tarjetas-esc { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
-  .tarjetas-esc .resultado {
-    flex: 1 1 100%; display: flex; gap: 14px; align-items: flex-start;
-    background: var(--papel); border: 0; border-radius: 22px;
-    padding: 18px 20px; box-shadow: 0 10px 26px rgba(57,45,49,0.09);
-  }
-  .tarjetas-esc .resultado:nth-child(2),
-  .tarjetas-esc .resultado:nth-child(3) { background: var(--rosa); }
-  .tarjetas-esc .resultado .nro {
-    flex: none; margin: 0; width: 44px; height: 44px; border-radius: 50%;
-    background: var(--acento); color: var(--crema);
-    display: flex; align-items: center; justify-content: center;
-    font-family: var(--display); font-weight: 700; font-size: 0.95rem;
-  }
-  .tarjetas-esc .resultado:nth-child(2) .nro,
-  .tarjetas-esc .resultado:nth-child(3) .nro { background: var(--acento-osc); }
-  .tarjetas-esc .resultado .txt { min-width: 0; }
-  .tarjetas-esc .resultado h3 { font-size: 1.06rem; margin-bottom: 6px; }
-  .tarjetas-esc .resultado p { font-size: 0.92rem; }
-
-  @media (min-width: 1000px) {
-    .solucion { display: grid; grid-template-columns: 1fr 38%; padding: 0; }
-    .solucion-foto {
-      grid-column: 2; grid-row: 1;
-      position: static; width: auto; height: 100%; margin: 0; border-radius: 0;
-    }
-    .solucion-foto picture { display: block; height: 100%; }
-    .solucion-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 42% 32%; }
-    .solucion > .envase--ancho {
-      grid-column: 1; grid-row: 1;
-      max-width: 980px; margin-inline: auto 0; width: 100%;
-      padding: 74px 26px 74px 70px;
-      box-sizing: border-box;
-    }
-    .solucion-texto { max-width: 94%; }
-    .tarjetas-esc .resultado:nth-child(1) { flex: 0 1 calc(50% - 7px); }
-    .tarjetas-esc .resultado:nth-child(2) { flex: 0 1 calc(50% - 7px); margin-top: 18px; }
-    .tarjetas-esc .resultado:nth-child(3) { flex: 0 1 calc(44% - 7px); margin-left: 3%; }
-    .tarjetas-esc .resultado:nth-child(4) { flex: 0 1 calc(44% - 7px); margin-top: 16px; }
-  }
-
-  /* ---- garabatos ---- */
-  .garabato {
-    position: absolute; color: var(--acento); pointer-events: none; z-index: 3;
-    filter: drop-shadow(0 0 4px rgba(255,255,255,0.95)) drop-shadow(0 0 9px rgba(255,255,255,0.7));
-  }
-  @media (max-width: 999px) { .garabato { display: none; } }
-  .g-chispa-1 { top: 58px; left: 10px; width: 44px; }
-  .g-chispa-2 { top: 228px; left: 12px; width: 38px; }
-  .g-calc     { top: 300px; right: -58px; width: 46px; }
-  .g-flecha   { top: 352px; right: -116px; width: 44px; }
-  .g-barras   { top: 432px; right: 2px;  width: 40px; }
-
-  .chispa { flex: none; width: 36px; height: 36px; color: var(--acento); margin-top: 8px; }
-  .titulo-chispa { display: flex; align-items: flex-start; gap: 16px; }
-  @media (max-width: 600px) { .chispa { width: 26px; height: 26px; margin-top: 4px; } }
-
-  /* ---- seccion 4: tarjetas con icono ---- */
-  .cajas { gap: 16px; margin-top: 34px; }
-  .cajas .caja {
-    position: relative; display: flex; gap: 14px; align-items: flex-start;
-    padding: 20px 76px 20px 20px; border: 0; border-radius: 18px;
-    background: var(--papel); box-shadow: 0 10px 26px rgba(57,45,49,0.07);
-  }
-  .cajas .caja .nro {
-    flex: none; width: 42px; height: 42px; border-radius: 50%;
-    background: var(--acento); color: var(--crema);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 0.92rem; margin: 0;
-  }
-  .cajas .caja .txt { min-width: 0; }
-  .cajas .caja h3 { font-size: 1.06rem; }
-  .cajas .caja p { font-size: 0.92rem; }
-  @media (min-width: 1000px) { .banda--rosa-fuerte > .envase--ancho { max-width: 1180px; } }
-  .icono-caja { position: absolute; top: 24px; right: 12px; width: 56px; color: var(--acento); opacity: 0.6; }
-
-  .regalo--vainilla { display: flex; gap: 20px; align-items: flex-start; border-radius: 16px; }
-  .icono-regalo { flex: none; width: 66px; color: var(--acento-osc); }
-  .regalo--vainilla .txt { min-width: 0; }
-
-  .resultados--tarjetas .resultado:nth-child(even) { background: var(--rosa); border-color: #E6C9D2; }
-  .resultados--tarjetas .resultado:nth-child(even) .nro { background: var(--acento-osc); }
-  .resultados--tarjetas .resultado .nro {
-    width: 52px; height: 52px; border-radius: 50%;
-    background: var(--acento); color: var(--crema);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.22rem; margin-bottom: 18px;
-  }
-  .resultados--tarjetas .resultado h3 { font-size: 1.3rem; }
-  @media (min-width: 800px) { .resultados--tarjetas .resultado:nth-child(even) { margin-top: 30px; } }
-
-  /* ---- es para ti, con la foto de fondo ---- */
-  .con-fondo { position: relative; isolation: isolate; overflow: hidden; }
-  .con-fondo::before {
-    content: ""; position: absolute; inset: 0; z-index: -2;
-    background: url("img/fer-comedor.jpg") center 18% / cover no-repeat;
-    filter: blur(5px) saturate(0.85);
-    transform: scale(1.06);
-  }
-  .con-fondo::after {
-    content: ""; position: absolute; inset: 0; z-index: -1;
-    background: rgba(250,246,242,0.86);
-  }
-  @media (min-width: 900px) {
-    .con-fondo::before { background-position: 78% 18%; filter: none; transform: none; }
-    .con-fondo::after {
-      background: linear-gradient(90deg, rgba(250,246,242,0.97) 0%, rgba(250,246,242,0.95) 52%, rgba(250,246,242,0.42) 100%);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; animation: none !important; }
-  }
+/* el saldo, fijo abajo */
+.saldo {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  background: rgba(250, 246, 242, 0.96);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid var(--borde);
+  padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+}
+.saldo-caja {
+  max-width: 560px;
+  margin: 0 auto;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.saldo-num {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 2rem;
+  color: var(--tinta);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  background: linear-gradient(transparent 60%, var(--amarillo) 60%, var(--amarillo) 97%, transparent 97%);
+  padding: 0 5px;
+}
+.saldo.pasada .saldo-num {
+  color: var(--crema);
+  background: var(--vino);
+  border-radius: 8px;
+}
+.saldo-txt { font-size: 0.88rem; color: var(--suave); }
+.barra {
+  max-width: 560px;
+  margin: 10px auto 0;
+  height: 6px;
+  background: var(--borde);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.barra span {
+  display: block;
+  height: 100%;
+  background: var(--amarillo);
+  border-radius: 99px;
+  transition: width 0.25s ease;
+}
+.saldo.pasada .barra span { background: var(--vino); }
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
 </style>
 </head>
 <body>
+<main class="hoja">
 
-<!-- ============ 1 · HERO ============ -->
-<header class="banda banda--vino hero hero--split">
-  <div class="hero-col">
-    <p class="kicker pildora">Taller grabado · Ya disponible</p>
+  <header>
+    <h1>Cuántas metas <em>te caben</em> en 2027</h1>
+  </header>
 
-    <h1>Que no te falte la <span class="destacar">plata</span> a fin de mes.</h1>
-
-    <p class="bajada">
-      El taller donde armas tu presupuesto real con tu propia planilla: calculas cuánto
-      necesitas para funcionar, en qué estado estás hoy y cómo llegar a fin de mes sin
-      que te falte la plata.
-    </p>
-
-    <div class="bloque-cta">
-      <a class="cta" href="https://flycrew.com/que-no-te-falte-la-plata-taller-gra-9923">Comprar el taller · $17.000 →</a>
-      <p class="chica">A $17.000 hasta el domingo 7 de diciembre. El lunes 8 queda en $27.000.</p>
+  <section class="paso">
+    <h2><span class="paso-num">01</span>Las horas que recuperaste</h2>
+    <div class="audit">
+      <div class="campo">
+        <label for="h-cortar">Cortar</label>
+        <input id="h-cortar" type="number" min="0" max="60" step="0.5" inputmode="decimal" placeholder="0">
+      </div>
+      <div class="campo">
+        <label for="h-delegar">Delegar</label>
+        <input id="h-delegar" type="number" min="0" max="60" step="0.5" inputmode="decimal" placeholder="0">
+      </div>
+      <div class="campo">
+        <label for="h-automatizar">Automatizar</label>
+        <input id="h-automatizar" type="number" min="0" max="60" step="0.5" inputmode="decimal" placeholder="0">
+      </div>
     </div>
+    <div class="total"><span class="total-num" id="total-num">0</span><span class="total-txt">horas a la semana para repartir</span></div>
+    <p class="ayuda">Estos tres números salen del ejercicio de la parte 1: le pasas a la IA <b>una captura de tu Tiempo de uso, tu calendario y un audio de dos minutos contando tu día</b>, y te devuelve qué mantener, qué cortar, qué delegar y qué automatizar, con las horas de cada uno. Las de mantener no van acá: esas ya las estás usando en algo que querías.</p>
+  </section>
 
-    <span class="g-hero g-brillo" style="top:84px; right:46px">
-      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M4 18 L13 10"/><path d="M12 26 L16 19"/><path d="M3 8 L13 5"/></svg>
-    </span>
+  <section class="paso">
+    <h2><span class="paso-num">02</span>Lo que quieres hacer, con lo que cuesta</h2>
+    <div class="lista" id="catalogo"></div>
+    <div class="propia">
+      <input id="nombre-propio" type="text" placeholder="Otra meta tuya" maxlength="60">
+      <input id="horas-propias" type="number" min="0.5" max="40" step="0.5" placeholder="hrs" inputmode="decimal" aria-label="Horas por semana de tu meta">
+      <button id="agregar" type="button">Agregar</button>
+    </div>
+  </section>
 
-    <span class="g-raya">
-      <svg viewBox="0 0 150 16" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M4 11 C34 3 108 3 146 9"/></svg>
-    </span>
+  <section class="paso">
+    <h2><span class="paso-num">03</span>Ponlas de la más importante a la menos</h2>
+    <div class="reparto" id="reparto"></div>
+    <p class="veredicto" id="veredicto"></p>
+  </section>
 
-    <span class="g-flecha-hero">
-      <svg viewBox="0 0 76 56" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M4 4 C2 30 22 46 68 44"/><path d="M57 34 L70 44 L57 52"/>
-      </svg>
-    </span>
+  <button class="copiar" id="copiar" type="button">Copiar mi 2027</button>
+  <p class="firma">Cada peso y cada minuto, con sentido.</p>
+</main>
+
+<div class="saldo" id="saldo">
+  <div class="saldo-caja">
+    <span class="saldo-num" id="saldo-num">0</span>
+    <span class="saldo-txt" id="saldo-txt">horas sin repartir</span>
   </div>
+  <div class="barra"><span id="barra-fill" style="width:0%"></span></div>
+</div>
 
-  <div class="hero-foto2">
-    <img src="img/fer-perfil.jpg" alt="Fer, dentista y creadora de PrimeroFer">
-  </div>
+<script>
+const CATALOGO = [
+  { id: "ejercicio", nombre: "Hacer ejercicio 3 veces por semana", horas: 4.5, porque: "45 minutos son hora y media contando cambiarte, llegar y ducharte" },
+  { id: "plata", nombre: "Tener la plata de la casa ordenada", horas: 1, porque: "media hora de anotar y media de revisar, una vez a la semana" },
+  { id: "ingles", nombre: "Aprender inglés", horas: 3, porque: "dos clases de una hora más algo de práctica. Con menos no avanzas" },
+  { id: "leer", nombre: "Leer 12 libros en el año", horas: 2.5, porque: "un libro al mes son unos 20 minutos al día" },
+  { id: "negocio", nombre: "Levantar algo propio aparte de tu pega", horas: 8, porque: "es media jornada. Nadie levanta algo con dos horas" },
+  { id: "cocinar", nombre: "Cocinar en la casa en vez de pedir", horas: 3, porque: "una hora de compra y planificación, dos de cocinar de más" },
+  { id: "curso", nombre: "Estudiar un curso o un diplomado", horas: 6, porque: "cuatro de clases y dos de hacer lo que te piden" },
+  { id: "sola", nombre: "Tiempo sola, sin que nadie te pida nada", horas: 2, porque: "si no está en la lista, no existe" },
+  { id: "amigas", nombre: "Ver a tus amigas", horas: 2, porque: "una junta de cuatro horas cada dos semanas" },
+  { id: "casa", nombre: "Mantener la casa ordenada sin maratones", horas: 3, porque: "media hora al día en vez de un domingo entero" }
+];
 
-  <span class="g-hero g-corazon" style="top:34px; right:5%">
-    <svg viewBox="0 0 56 50" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true">
-      <path d="M28 46 C8 32 3 22 7 14 C11 5 23 5 28 15 C33 5 45 5 49 14 C53 22 48 32 28 46 Z"/>
-    </svg>
-  </span>
+let estado = { audit: { cortar: 0, delegar: 0, automatizar: 0 }, horas: 0, elegidas: [], propias: [] };
 
-  <figure class="nota-ig">
-    <img src="img/ava-alegorima.jpg" alt="">
-    <div class="cuerpo">
-      <p class="quien"><b>alegorima</b> <span>1 sem</span></p>
-      <p class="dicho"><mark>Logré hacer por fin un presupuesto que funciona ❤️</mark></p>
-      <p class="acciones"><span>Responder</span><span>Ocultar</span></p>
-    </div>
-  </figure>
-</header>
+function sumarAudit() {
+  const a = estado.audit;
+  estado.horas = Math.round((a.cortar + a.delegar + a.automatizar) * 10) / 10;
+}
 
-<!-- ============ 2 · AGITACIÓN ============ -->
-<section class="banda banda--tinta quejas">
-  <div class="envase--ancho">
-    <p class="kicker">¿Te suena algo de esto?</p>
-    <h2 class="titulo-chispa"><span class="chispa"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M3 21 L12 12"/><path d="M10 28 L15 21"/><path d="M2 10 L12 7"/></svg></span><span>La plata entra, se va, y no sabes bien en qué.</span></h2>
+function guardar() {
+  try { localStorage.setItem("planner2027", JSON.stringify(estado)); } catch (e) {}
+}
+function cargar() {
+  try {
+    const crudo = localStorage.getItem("planner2027");
+    if (!crudo) return;
+    const d = JSON.parse(crudo);
+    if (d && typeof d === "object") {
+      estado.elegidas = Array.isArray(d.elegidas) ? d.elegidas : [];
+      estado.propias = Array.isArray(d.propias) ? d.propias : [];
+      if (d.audit && typeof d.audit === "object") {
+        estado.audit.cortar = Number(d.audit.cortar) || 0;
+        estado.audit.delegar = Number(d.audit.delegar) || 0;
+        estado.audit.automatizar = Number(d.audit.automatizar) || 0;
+      } else {
+        estado.audit.cortar = Number(d.horas) || 0;
+      }
+      sumarAudit();
+    }
+  } catch (e) {}
+}
 
-    <ul class="tarjetas-quejas">
-      <li>
-        <span class="marca"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 5.2 C6.3 7 4.4 9.9 4.4 13.4 c0 3.2 1.9 5.4 4.5 5.4 2.2 0 3.8-1.6 3.8-3.7 0-2-1.4-3.5-3.3-3.5-.4 0-.8 0-1.1.2.5-1.6 1.7-3 3.4-4.1 l-2.1-2.5 Z M20 5.2 C16.7 7 14.8 9.9 14.8 13.4 c0 3.2 1.9 5.4 4.5 5.4 2.2 0 3.8-1.6 3.8-3.7 0-2-1.4-3.5-3.3-3.5-.4 0-.8 0-1.1.2.5-1.6 1.7-3 3.4-4.1 L20 5.2 Z"/></svg></span>
-        <span class="txt">
-          <span class="dicho">«Llego a fin de mes y no sé en qué se me fue.»</span>
-          <span class="resp">No es que no lleves cuentas. Es que nadie te dijo cuánto tiene que salir sí o sí.</span>
-        </span>
-      </li>
-      <li>
-        <span class="marca"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 5.2 C6.3 7 4.4 9.9 4.4 13.4 c0 3.2 1.9 5.4 4.5 5.4 2.2 0 3.8-1.6 3.8-3.7 0-2-1.4-3.5-3.3-3.5-.4 0-.8 0-1.1.2.5-1.6 1.7-3 3.4-4.1 l-2.1-2.5 Z M20 5.2 C16.7 7 14.8 9.9 14.8 13.4 c0 3.2 1.9 5.4 4.5 5.4 2.2 0 3.8-1.6 3.8-3.7 0-2-1.4-3.5-3.3-3.5-.4 0-.8 0-1.1.2.5-1.6 1.7-3 3.4-4.1 L20 5.2 Z"/></svg></span>
-        <span class="txt">
-          <span class="dicho">«Hice una planilla. Me duró uno o dos meses y después dije: ya, lo asumo nomás.»</span>
-          <span class="resp">No falló porque la hayas hecho mal. Falló porque no tenía tu número adentro.</span>
-        </span>
-      </li>
-      <li>
-        <span class="marca"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 5.2 C6.3 7 4.4 9.9 4.4 13.4 c0 3.2 1.9 5.4 4.5 5.4 2.2 0 3.8-1.6 3.8-3.7 0-2-1.4-3.5-3.3-3.5-.4 0-.8 0-1.1.2.5-1.6 1.7-3 3.4-4.1 l-2.1-2.5 Z M20 5.2 C16.7 7 14.8 9.9 14.8 13.4 c0 3.2 1.9 5.4 4.5 5.4 2.2 0 3.8-1.6 3.8-3.7 0-2-1.4-3.5-3.3-3.5-.4 0-.8 0-1.1.2.5-1.6 1.7-3 3.4-4.1 L20 5.2 Z"/></svg></span>
-        <span class="txt">
-          <span class="dicho">«Me cuestiono cada café, cada delivery, cada antojo.»</span>
-          <span class="resp">Y sigues sin saber si el problema está ahí o en algo que firmaste hace tres años y nunca revisaste.</span>
-        </span>
-      </li>
-      <li>
-        <span class="marca"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 5.2 C6.3 7 4.4 9.9 4.4 13.4 c0 3.2 1.9 5.4 4.5 5.4 2.2 0 3.8-1.6 3.8-3.7 0-2-1.4-3.5-3.3-3.5-.4 0-.8 0-1.1.2.5-1.6 1.7-3 3.4-4.1 l-2.1-2.5 Z M20 5.2 C16.7 7 14.8 9.9 14.8 13.4 c0 3.2 1.9 5.4 4.5 5.4 2.2 0 3.8-1.6 3.8-3.7 0-2-1.4-3.5-3.3-3.5-.4 0-.8 0-1.1.2.5-1.6 1.7-3 3.4-4.1 L20 5.2 Z"/></svg></span>
-        <span class="txt">
-          <span class="dicho">«Quiero ahorrar, pero ahorro lo que queda. Y el día 30 no queda nada.»</span>
-          <span class="resp">Ahorrar lo que sobra no es un plan. Es una esperanza.</span>
-        </span>
-      </li>
-    </ul>
+function todas() {
+  return CATALOGO.concat(estado.propias);
+}
+function buscar(id) {
+  return todas().find(m => m.id === id);
+}
+function fmt(n) {
+  return Number.isInteger(n) ? String(n) : String(n).replace(".", ",");
+}
 
-    <div class="remate--caja">
-      <span class="chispa"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M3 21 L12 12"/><path d="M10 28 L15 21"/><path d="M2 10 L12 7"/></svg></span>
-      <p>No es apretarse más.
-        <span>Es saber dónde recortar y cómo ordenarte, sin renunciar a darte tus gustos.</span>
-      </p>
-    </div>
-  </div>
-</section>
+function pintarCatalogo() {
+  const cont = document.getElementById("catalogo");
+  cont.innerHTML = "";
+  todas().forEach(m => {
+    const activa = estado.elegidas.includes(m.id);
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "meta";
+    b.setAttribute("aria-pressed", activa ? "true" : "false");
+    b.innerHTML =
+      '<span class="tilde" aria-hidden="true">' + (activa ? "✓" : "") + '</span>' +
+      '<span class="meta-texto"><span class="meta-nombre"></span>' +
+      (m.porque ? '<span class="meta-porque"></span>' : '') + '</span>' +
+      '<span class="meta-horas">' + fmt(m.horas) + ' h</span>';
+    b.querySelector(".meta-nombre").textContent = m.nombre;
+    if (m.porque) b.querySelector(".meta-porque").textContent = m.porque;
+    b.addEventListener("click", () => {
+      const i = estado.elegidas.indexOf(m.id);
+      if (i === -1) estado.elegidas.push(m.id); else estado.elegidas.splice(i, 1);
+      render();
+    });
+    cont.appendChild(b);
+  });
+}
 
-<!-- ============ 3 · LA SOLUCIÓN ============ -->
-<section class="banda banda--crema solucion">
-  <div class="solucion-foto">
-    <picture>
-      <source media="(min-width: 1000px)" srcset="img/fer-mesa.jpg">
-      <img src="img/fer-mesa-ancha.jpg" alt="Fer en la mesa de su casa, con el notebook abierto">
-    </picture>
-  </div>
+function calcular() {
+  let saldo = estado.horas;
+  return estado.elegidas.map(id => {
+    const m = buscar(id);
+    if (!m) return null;
+    const cabe = m.horas <= saldo;
+    const falta = cabe ? 0 : Math.round((m.horas - saldo) * 10) / 10;
+    if (cabe) saldo = Math.round((saldo - m.horas) * 10) / 10;
+    return { m, cabe, falta };
+  }).filter(Boolean);
+}
 
-  <div class="envase--ancho">
-    <span class="garabato g-chispa-1"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M3 21 L12 12"/><path d="M10 28 L15 21"/><path d="M2 10 L12 7"/></svg></span>
-    <span class="garabato g-chispa-2"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M3 21 L12 12"/><path d="M10 28 L15 21"/><path d="M2 10 L12 7"/></svg></span>
+function pintarReparto(filas) {
+  const cont = document.getElementById("reparto");
+  cont.innerHTML = "";
+  if (!filas.length) {
+    cont.innerHTML = '<p class="vacio">Elige arriba las metas que quieres para el año.</p>';
+    return;
+  }
+  filas.forEach((f, i) => {
+    const div = document.createElement("div");
+    div.className = "fila " + (f.cabe ? "cabe" : "no-cabe");
+    div.innerHTML =
+      '<div class="mover">' +
+        '<button type="button" aria-label="Subir prioridad"' + (i === 0 ? " disabled" : "") + '>▲</button>' +
+        '<button type="button" aria-label="Bajar prioridad"' + (i === filas.length - 1 ? " disabled" : "") + '>▼</button>' +
+      '</div>' +
+      '<div class="f-texto"><div class="f-nombre"></div>' +
+        '<div class="f-nota' + (f.cabe ? '' : ' falta') + '"></div></div>' +
+      '<div class="f-horas">' + fmt(f.m.horas) + ' h</div>';
+    div.querySelector(".f-nombre").textContent = f.m.nombre;
+    div.querySelector(".f-nota").textContent = f.cabe
+      ? "Cabe"
+      : "No cabe: te faltan " + fmt(f.falta) + " horas a la semana";
+    const [arriba, abajo] = div.querySelectorAll(".mover button");
+    arriba.addEventListener("click", () => mover(i, -1));
+    abajo.addEventListener("click", () => mover(i, 1));
+    cont.appendChild(div);
+  });
+}
 
-    <span class="garabato g-calc">
-      <svg viewBox="0 0 48 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true">
-        <rect x="3" y="2" width="42" height="60" rx="8"/>
-        <rect x="11" y="10" width="26" height="12" rx="3"/>
-        <circle cx="14" cy="33" r="2.6"/><circle cx="24" cy="33" r="2.6"/><circle cx="34" cy="33" r="2.6"/>
-        <circle cx="14" cy="43" r="2.6"/><circle cx="24" cy="43" r="2.6"/><circle cx="34" cy="43" r="2.6"/>
-        <circle cx="14" cy="53" r="2.6"/><circle cx="24" cy="53" r="2.6"/><circle cx="34" cy="53" r="2.6"/>
-      </svg>
-    </span>
+function mover(i, dir) {
+  const j = i + dir;
+  if (j < 0 || j >= estado.elegidas.length) return;
+  const x = estado.elegidas[i];
+  estado.elegidas[i] = estado.elegidas[j];
+  estado.elegidas[j] = x;
+  render();
+}
 
-    <span class="garabato g-flecha">
-      <svg viewBox="0 0 48 42" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M3 7 C22 1 39 11 42 30"/><path d="M33 25 L43 31 L37 39"/>
-      </svg>
-    </span>
+function pintarVeredicto(filas, sobran, pedidas) {
+  const p = document.getElementById("veredicto");
+  const caben = filas.filter(f => f.cabe).length;
+  if (!estado.horas) { p.innerHTML = "Pon arriba las horas que recuperaste y acá te digo cuántas de estas metas caben."; return; }
+  if (!filas.length) { p.innerHTML = "Tienes <b>" + fmt(estado.horas) + " horas</b> a la semana sin repartir."; return; }
+  if (caben === filas.length && sobran > 0) {
+    p.innerHTML = "Te caben las <b>" + caben + "</b> y te sobran <b>" + fmt(sobran) + " horas</b>. Puedes meter una más, o dejarlas libres a propósito.";
+  } else if (caben === filas.length) {
+    p.innerHTML = "Te caben las <b>" + caben + "</b> justo, sin una hora de más. Si aparece algo nuevo, algo de esta lista se cae.";
+  } else {
+    p.innerHTML = "Te caben <b>" + caben + " de " + filas.length + "</b>. Las otras piden <b>" + fmt(Math.round((pedidas - estado.horas) * 10) / 10) + " horas</b> que no tienes: o las bajas de prioridad, o no son de este año.";
+  }
+}
 
-    <span class="garabato g-barras">
-      <svg viewBox="0 0 40 36" fill="currentColor" aria-hidden="true">
-        <rect x="1" y="23" width="10" height="13" rx="3.5"/>
-        <rect x="15" y="13" width="10" height="23" rx="3.5"/>
-        <rect x="29" y="3" width="10" height="33" rx="3.5"/>
-      </svg>
-    </span>
+function render() {
+  pintarCatalogo();
+  const filas = calcular();
+  const pedidas = Math.round(filas.reduce((s, f) => s + f.m.horas, 0) * 10) / 10;
+  const usadas = Math.round(filas.filter(f => f.cabe).reduce((s, f) => s + f.m.horas, 0) * 10) / 10;
+  const sobran = Math.round((estado.horas - usadas) * 10) / 10;
+  pintarReparto(filas);
+  pintarVeredicto(filas, sobran, pedidas);
 
-    <div class="solucion-texto">
-      <h2>No es solo una clase. Vas a armar tu presupuesto mientras la ves.</h2>
-      <p class="bajada" style="margin-top:16px">
-        Trabajas con una planilla abierta y tus cifras reales. El resto lo calcula la planilla.
-      </p>
-    </div>
+  document.getElementById("total-num").textContent = fmt(estado.horas);
 
-    <div class="tarjetas-esc">
-      <div class="resultado">
-        <span class="nro">01</span>
-        <div class="txt">
-          <h3>Sales con tu número base</h3>
-          <p>Cuánto necesitas para funcionar cada mes, sin adivinar. Ese número es el piso de todas tus decisiones de ahora en adelante.</p>
-        </div>
-      </div>
-      <div class="resultado">
-        <span class="nro">02</span>
-        <div class="txt">
-          <h3>Sabes si te falta, estás justa o te sobra</h3>
-          <p>Y lo dice tu planilla, no yo. Ese resultado te lo das tú sola, con tus cifras.</p>
-        </div>
-      </div>
-      <div class="resultado">
-        <span class="nro">03</span>
-        <div class="txt">
-          <h3>Sabes de dónde sale la plata y adónde se va</h3>
-        </div>
-      </div>
-      <div class="resultado">
-        <span class="nro">04</span>
-        <div class="txt">
-          <h3>Tomas decisiones con números reales, no a ciegas</h3>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+  const saldo = document.getElementById("saldo");
+  const pasada = pedidas > estado.horas;
+  saldo.classList.toggle("pasada", pasada);
+  document.getElementById("saldo-num").textContent = pasada
+    ? "-" + fmt(Math.round((pedidas - estado.horas) * 10) / 10)
+    : fmt(sobran);
+  document.getElementById("saldo-txt").textContent = pasada
+    ? "horas que te faltan para todo lo que elegiste"
+    : "horas sin repartir";
+  const pct = estado.horas > 0 ? Math.min(100, (pedidas / estado.horas) * 100) : 0;
+  document.getElementById("barra-fill").style.width = pct + "%";
+  guardar();
+}
 
-<!-- ============ 4 · QUÉ RECIBES ============ -->
-<section class="banda banda--rosa-fuerte">
-  <div class="envase--ancho">
-    <h2 class="titulo-chispa"><span class="chispa"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M3 21 L12 12"/><path d="M10 28 L15 21"/><path d="M2 10 L12 7"/></svg></span><span>Esto es lo que entra con tu inscripción.</span></h2>
+[["h-cortar", "cortar"], ["h-delegar", "delegar"], ["h-automatizar", "automatizar"]].forEach(([el, clave]) => {
+  document.getElementById(el).addEventListener("input", e => {
+    estado.audit[clave] = Math.max(0, Number(e.target.value) || 0);
+    sumarAudit();
+    render();
+  });
+});
 
-    <div class="cajas">
-      <div class="caja">
-        <span class="nro">01</span>
-        <div class="txt">
-          <h3>El taller grabado completo</h3>
-          <p>Un solo video. Lo ves cuando puedas, las veces que quieras, durante 6 meses.</p>
-        </div>
-        <svg class="icono-caja" viewBox="0 0 64 56" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="12" y="16" width="40" height="28" rx="10"/><path d="M28 24 L38 30 L28 36 Z"/>
-          <path d="M32 9 V3 M46 13 L50 8 M18 13 L14 8"/>
-        </svg>
-      </div>
-      <div class="caja">
-        <span class="nro">02</span>
-        <div class="txt">
-          <h3>La planilla que calcula sola</h3>
-          <p>Prorratea los gastos anuales, saca tu número base y te dice el veredicto. No tienes que armar nada.</p>
-        </div>
-        <svg class="icono-caja" viewBox="0 0 64 56" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="14" y="15" width="36" height="25" rx="3"/>
-          <path d="M14 22 H50 M26 22 V40 M38 22 V40 M14 31 H50"/>
-          <path d="M8 46 H56"/>
-          <path d="M32 9 V3 M47 12 L51 7"/>
-        </svg>
-      </div>
-      <div class="caja">
-        <span class="nro">03</span>
-        <div class="txt">
-          <h3>El checklist mensual</h3>
-          <p>La revisión breve que hace que el presupuesto dure más de dos meses.</p>
-        </div>
-        <svg class="icono-caja" viewBox="0 0 64 56" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="18" y="12" width="30" height="38" rx="5"/>
-          <path d="M24 9 V15 M30 9 V15 M36 9 V15 M42 9 V15"/>
-          <path d="M23 25 l3 3 l5 -6"/><path d="M23 36 l3 3 l5 -6"/>
-          <path d="M35 27 h8 M35 38 h8"/>
-          <path d="M54 14 L58 9"/>
-        </svg>
-      </div>
-    </div>
+document.getElementById("agregar").addEventListener("click", () => {
+  const n = document.getElementById("nombre-propio");
+  const h = document.getElementById("horas-propias");
+  const nombre = n.value.trim();
+  const horas = Number(h.value);
+  if (!nombre || !horas || horas <= 0) { n.focus(); return; }
+  const id = "propia-" + Date.now();
+  estado.propias.push({ id, nombre, horas: Math.round(horas * 10) / 10, porque: "" });
+  estado.elegidas.push(id);
+  n.value = ""; h.value = "";
+  render();
+});
 
-    <div class="regalo regalo--ancho regalo--vainilla">
-      <svg class="icono-regalo" viewBox="0 0 64 60" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true">
-        <rect x="12" y="24" width="40" height="28" rx="4" fill="currentColor" fill-opacity="0.16"/>
-        <path d="M9 24 h46 M32 24 V52"/>
-        <path d="M32 24 c-7 -12 -17 -10 -16 -3 M32 24 c7 -12 17 -10 16 -3"/>
-        <path d="M6 12 L2 7 M14 8 L13 2"/>
-      </svg>
-      <div class="txt">
-        <p><b>De regalo con tu compra:</b> mi set de prompts financieros para cualquier IA.
-        Le pegas tus gastos del mes y te los clasifica, te dice en qué te pasaste y qué revisar.
-        Es lo que uso yo.</p>
-        <p><b>Apenas pagas, entras al taller y ahí está todo: el video, la planilla, el checklist y el regalo.</b></p>
-      </div>
-    </div>
+document.getElementById("copiar").addEventListener("click", async () => {
+  const filas = calcular();
+  const caben = filas.filter(f => f.cabe);
+  const fuera = filas.filter(f => !f.cabe);
+  let txt = "MI 2027, CON LAS HORAS QUE TENGO\n\n";
+  txt += "Horas que recuperé a la semana: " + fmt(estado.horas) + " (cortar " + fmt(estado.audit.cortar) + " · delegar " + fmt(estado.audit.delegar) + " · automatizar " + fmt(estado.audit.automatizar) + ")\n\n";
+  txt += "LO QUE CABE:\n";
+  txt += caben.length ? caben.map(f => "- " + f.m.nombre + " (" + fmt(f.m.horas) + " h)").join("\n") : "- nada todavía";
+  if (fuera.length) {
+    txt += "\n\nLO QUE NO CABE ESTE AÑO:\n";
+    txt += fuera.map(f => "- " + f.m.nombre + " (pide " + fmt(f.m.horas) + " h)").join("\n");
+  }
+  const usadas = caben.reduce((s, f) => s + f.m.horas, 0);
+  txt += "\n\nHoras repartidas: " + fmt(Math.round(usadas * 10) / 10) + " de " + fmt(estado.horas);
+  const btn = document.getElementById("copiar");
+  try {
+    await navigator.clipboard.writeText(txt);
+    btn.textContent = "Copiado";
+  } catch (e) {
+    btn.textContent = "No se pudo copiar";
+  }
+  setTimeout(() => { btn.textContent = "Copiar mi 2027"; }, 2000);
+});
 
-    <p class="chica" style="margin-top:22px">
-      El taller en vivo costó $37.000 e incluía preguntas en directo, el planificador anual,
-      la guía de hábitos y una revisión por correo a los 30 días. Esto es la versión grabada:
-      el mismo contenido, sin el acompañamiento. Por eso cuesta menos.
-    </p>
-
-    <div class="bloque-cta" style="margin-top:32px">
-      <a class="cta cta--ancho" href="https://flycrew.com/que-no-te-falte-la-plata-taller-gra-9923">Comprar el taller · $17.000 →</a>
-      <p class="chica">Pagas y entras al taller en el mismo momento.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 5 · TESTIMONIOS ============ -->
-<section class="banda banda--papel">
-  <div class="envase--ancho">
-    <p class="kicker">Las que ya lo hicieron</p>
-    <h2>¡Más de 50 alumnas ya ordenaron su plata!</h2>
-
-    <figure class="escena-unica">
-      <img src="img/testimonios.jpg" alt="Comentarios reales de alumnas en Instagram: por fin logré organizarme y tener claridad sobre mis gastos hormiga; hice tu curso y por fin puedo empezar a pagar el total de mi tarjeta de crédito; logré hacer por fin un presupuesto que funciona.">
-    </figure>
-
-  </div>
-</section>
-
-<!-- ============ 5b · EN NÚMEROS ============ -->
-<section class="banda banda--vino">
-  <div class="envase--ancho">
-    <p class="kicker pildora">En números</p>
-    <h2>Esto ya está funcionando.</h2>
-
-    <div class="numeros">
-      <div>
-        <span class="cifra">+50</span>
-        <p>mujeres ya ordenaron su plata conmigo.</p>
-      </div>
-      <div>
-        <span class="cifra">1</span>
-        <p>sola clase. La ves cuando puedas, las veces que quieras, durante 6 meses.</p>
-      </div>
-      <div>
-        <span class="cifra">$17.000</span>
-        <p>hasta el domingo 7 de diciembre. El lunes 8 queda en $27.000.</p>
-      </div>
-    </div>
-
-    <div class="bloque-cta" style="margin-top:44px">
-      <a class="cta cta--ancho" href="https://flycrew.com/que-no-te-falte-la-plata-taller-gra-9923">Comprar el taller · $17.000 →</a>
-      <p class="chica">Pagas y entras de inmediato. Lo ves cuando puedas durante 6 meses.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 6 · ¿ES PARA TI? ============ -->
-<section class="banda banda--crema con-fondo">
-  <div class="envase--ancho">
-    <p class="kicker">Antes de comprar</p>
-    <h2>¿Es para ti?</h2>
-
-    <div class="duo">
-      <div class="panel panel--si">
-        <h3>Te va a servir si…</h3>
-        <ul>
-          <li>No tienes claro cuánto necesitas para funcionar cada mes.</li>
-          <li>Ya intentaste un presupuesto y se te cayó al segundo mes.</li>
-          <li>Quieres ordenar sin dejar de disfrutar lo que te gusta.</li>
-        </ul>
-      </div>
-      <div class="panel panel--no">
-        <h3>Este taller no aborda…</h3>
-        <ul>
-          <li>Invertir, fondos mutuos ni APV.</li>
-          <li>Negociar o repactar deudas.</li>
-          <li>Cómo ganar más plata.</li>
-        </ul>
-      </div>
-    </div>
-
-    <p class="panel-pie">
-      Esto es el primer paso: saber tu número. Lo demás viene después, y sin este no sirve.
-    </p>
-  </div>
-</section>
-
-<!-- ============ 7 · PREGUNTAS ============ -->
-<section class="banda banda--papel">
-  <div class="envase--ancho">
-    <p class="kicker">Para decidir con tranquilidad</p>
-    <h2>Preguntas frecuentes</h2>
-    <div class="faq">
-      <details>
-        <summary>¿Cuándo empiezo?</summary>
-        <p>Ahora. Pagas y en el mismo momento entras al taller.</p>
-      </details>
-      <details>
-        <summary>¿Cuándo me llega?</summary>
-        <p>Apenas pagas. Entras al taller en el mismo momento y ahí está todo: el video, la planilla, el checklist y el regalo.</p>
-      </details>
-      <details>
-        <summary>¿Cuánto cuesta?</summary>
-        <p>$17.000 hasta el domingo 7 de diciembre. Desde el lunes 8 queda en $27.000.</p>
-      </details>
-      <details>
-        <summary>¿Tengo que saber de finanzas?</summary>
-        <p>No. Si sabes cuánto pagas de luz, tienes todo lo que necesitas.</p>
-      </details>
-      <details>
-        <summary>¿Tengo que decir cuánto gano?</summary>
-        <p>No. Nadie dice cuánto gana, yo incluida. Trabajas en tu planilla, en privado.</p>
-      </details>
-      <details>
-        <summary>¿Cuánto me va a tomar?</summary>
-        <p>Lo ves cuando puedas y lo repites las veces que quieras. No tienes que bloquear un día.</p>
-      </details>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 8 · CIERRE ============ -->
-<footer class="banda banda--vino cierre cierre--vino">
-  <div class="envase">
-    <p class="kicker">Ya está disponible</p>
-    <h2>Compra el taller y parte hoy.</h2>
-    <p style="margin-top:20px">
-      Hasta el domingo 7 de diciembre queda en $17.000. El lunes 8 sube a $27.000.
-    </p>
-    <div class="grilla-ig">
-      <img src="img/grilla-ig.jpg" alt="Grilla de publicaciones de @primeroferg en Instagram">
-    </div>
-    <p class="chica" style="max-width:30em;margin-inline:auto">
-      Si llevas tiempo viéndome por acá, el taller es esto mismo, pero completo y en orden.
-    </p>
-
-    <div class="bloque-cta">
-      <a class="cta cta--ancho" href="https://flycrew.com/que-no-te-falte-la-plata-taller-gra-9923">Comprar el taller · $17.000 →</a>
-      <p class="chica">A $17.000 hasta el domingo 7 de diciembre. El lunes 8 queda en $27.000.</p>
-    </div>
-    <p class="firma">Que cada peso que gastes tenga sentido.<span>Fer.</span></p>
-  </div>
-</footer>
-
+cargar();
+document.getElementById("h-cortar").value = estado.audit.cortar || "";
+document.getElementById("h-delegar").value = estado.audit.delegar || "";
+document.getElementById("h-automatizar").value = estado.audit.automatizar || "";
+render();
+</script>
 </body>
 </html>

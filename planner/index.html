@@ -338,7 +338,7 @@ h2 {
   </header>
 
   <section class="paso">
-    <h2><span class="paso-num">01</span>Las horas que recuperaste</h2>
+    <h2><span class="paso-num">01</span>Las horas que recuperaste, a la semana</h2>
     <div class="audit">
       <div class="campo">
         <label for="h-cortar">Cortar</label>
@@ -362,7 +362,7 @@ h2 {
     <div class="lista" id="catalogo"></div>
     <div class="propia">
       <input id="nombre-propio" type="text" placeholder="Otra meta tuya" maxlength="60">
-      <input id="horas-propias" type="number" min="0.5" max="40" step="0.5" placeholder="hrs" inputmode="decimal" aria-label="Horas por semana de tu meta">
+      <input id="horas-propias" type="number" min="0.5" max="40" step="0.5" placeholder="h/sem" inputmode="decimal" aria-label="Horas por semana de tu meta">
       <button id="agregar" type="button">Agregar</button>
     </div>
   </section>
@@ -452,7 +452,7 @@ function pintarCatalogo() {
       '<span class="tilde" aria-hidden="true">' + (activa ? "✓" : "") + '</span>' +
       '<span class="meta-texto"><span class="meta-nombre"></span>' +
       (m.porque ? '<span class="meta-porque"></span>' : '') + '</span>' +
-      '<span class="meta-horas">' + fmt(m.horas) + ' h</span>';
+      '<span class="meta-horas">' + fmt(m.horas) + ' h/sem</span>';
     b.querySelector(".meta-nombre").textContent = m.nombre;
     if (m.porque) b.querySelector(".meta-porque").textContent = m.porque;
     b.addEventListener("click", () => {
@@ -493,7 +493,7 @@ function pintarReparto(filas) {
       '</div>' +
       '<div class="f-texto"><div class="f-nombre"></div>' +
         '<div class="f-nota' + (f.cabe ? '' : ' falta') + '"></div></div>' +
-      '<div class="f-horas">' + fmt(f.m.horas) + ' h</div>';
+      '<div class="f-horas">' + fmt(f.m.horas) + ' h/sem</div>';
     div.querySelector(".f-nombre").textContent = f.m.nombre;
     div.querySelector(".f-nota").textContent = f.cabe
       ? "Cabe"
@@ -546,8 +546,8 @@ function render() {
     ? "-" + fmt(Math.round((pedidas - estado.horas) * 10) / 10)
     : fmt(sobran);
   document.getElementById("saldo-txt").textContent = pasada
-    ? "horas que te faltan para todo lo que elegiste"
-    : "horas sin repartir";
+    ? "horas a la semana que te faltan para todo lo que elegiste"
+    : "horas a la semana sin repartir";
   const pct = estado.horas > 0 ? Math.min(100, (pedidas / estado.horas) * 100) : 0;
   document.getElementById("barra-fill").style.width = pct + "%";
   guardar();
@@ -581,10 +581,10 @@ document.getElementById("copiar").addEventListener("click", async () => {
   let txt = "MI 2027, CON LAS HORAS QUE TENGO\n\n";
   txt += "Horas que recuperé a la semana: " + fmt(estado.horas) + " (cortar " + fmt(estado.audit.cortar) + " · delegar " + fmt(estado.audit.delegar) + " · automatizar " + fmt(estado.audit.automatizar) + ")\n\n";
   txt += "LO QUE CABE:\n";
-  txt += caben.length ? caben.map(f => "- " + f.m.nombre + " (" + fmt(f.m.horas) + " h)").join("\n") : "- nada todavía";
+  txt += caben.length ? caben.map(f => "- " + f.m.nombre + " (" + fmt(f.m.horas) + " h/sem)").join("\n") : "- nada todavía";
   if (fuera.length) {
     txt += "\n\nLO QUE NO CABE ESTE AÑO:\n";
-    txt += fuera.map(f => "- " + f.m.nombre + " (pide " + fmt(f.m.horas) + " h)").join("\n");
+    txt += fuera.map(f => "- " + f.m.nombre + " (pide " + fmt(f.m.horas) + " h/sem)").join("\n");
   }
   const usadas = caben.reduce((s, f) => s + f.m.horas, 0);
   txt += "\n\nHoras repartidas: " + fmt(Math.round(usadas * 10) / 10) + " de " + fmt(estado.horas);
